@@ -10,54 +10,134 @@
   --paper:#fafaf8;--ink:#23231f;--muted:#888;--line:#e0ddd6;
   --main:#2d6da4;--card:#fff;--cardb:#e0ddd6;--hover:#f0f4f8;
   --btn:#f5f3ef;--btnb:#ccc9c0;--radius:12px;
+  --hero-overlay:rgba(0,0,0,.45);
 }
 :root[data-theme="dark"]{
   --paper:#1a1a1a;--ink:#d8d4cf;--muted:#888;--line:#333;
   --main:#6aafe6;--card:#242424;--cardb:#3a3a3a;--hover:#2a2f35;
   --btn:#2a2a2a;--btnb:#444;
+  --hero-overlay:rgba(0,0,0,.55);
 }
 body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:20px 0;text-align:center}
-header h1{font-size:28px;font-weight:700;letter-spacing:-0.5px}
-header p{color:var(--muted);font-size:15px;margin-top:4px}
-.bar{display:flex;justify-content:flex-end;padding:8px 24px;gap:8px;background:var(--card);border-bottom:1px solid var(--line)}
-.bar button{background:var(--btn);border:1px solid var(--btnb);border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
-.bar button:hover{background:var(--hover)}
-.grid{max-width:960px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--cardb);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
-.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px)}
-.card-color{height:8px}
-.card-body{padding:20px}
-.card-body h2{font-size:18px;font-weight:700;margin-bottom:6px}
-.card-body .sub{color:var(--muted);font-size:13px;margin-bottom:12px}
-.card-body p{font-size:14px;line-height:1.5;color:var(--ink)}
-.links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.links a{font-size:12px;padding:4px 10px;border:1px solid var(--btnb);border-radius:6px;text-decoration:none;color:var(--main);font-weight:600;background:var(--btn)}
-.links a:hover{background:var(--hover)}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;margin-right:6px}
+
+/* Top bar */
+.bar{position:fixed;top:0;right:0;z-index:100;padding:12px 20px}
+.bar button{background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 16px;cursor:pointer;font-size:13px;color:#fff;font-weight:600;transition:background .2s}
+.bar button:hover{background:rgba(255,255,255,.35)}
+:root[data-theme="dark"] .bar button{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.15);color:#ddd}
+:root[data-theme="dark"] .bar button:hover{background:rgba(0,0,0,.55)}
+
+/* Hero section */
+.hero{
+  position:relative;
+  min-height:70vh;
+  display:flex;align-items:center;justify-content:center;
+  background:url('hero.jpg') center/cover no-repeat;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:var(--hero-overlay);
+}
+.hero-content{
+  position:relative;z-index:1;
+  text-align:center;padding:40px 24px;
+  max-width:700px;
+}
+.hero-content h1{
+  font-size:clamp(36px,7vw,64px);
+  font-weight:800;color:#fff;
+  letter-spacing:-1px;
+  text-shadow:0 2px 20px rgba(0,0,0,.4);
+  margin-bottom:12px;
+}
+.hero-content p{
+  font-size:clamp(16px,2.5vw,22px);
+  color:rgba(255,255,255,.85);
+  font-weight:400;
+  text-shadow:0 1px 8px rgba(0,0,0,.3);
+  line-height:1.5;
+}
+.hero-content .chess-icon{
+  font-size:clamp(40px,8vw,72px);
+  display:block;margin-bottom:16px;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.3));
+}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  z-index:1;color:rgba(255,255,255,.7);font-size:13px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* Cards section */
+.section-title{
+  text-align:center;padding:48px 24px 8px;
+  font-size:14px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--muted);font-weight:600;
+}
+.grid{max-width:960px;margin:0 auto 60px;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{
+  background:var(--card);border:1px solid var(--cardb);border-radius:var(--radius);
+  overflow:hidden;text-decoration:none;color:var(--ink);
+  transition:box-shadow .2s,transform .2s;
+  cursor:default;
+}
+.card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-3px)}
+.card-color{height:6px}
+.card-body{padding:24px}
+.card-body h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.card-body .sub{color:var(--muted);font-size:13px;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-body p{font-size:14px;line-height:1.6;color:var(--ink);opacity:.85}
+.links{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.links a{
+  font-size:13px;padding:7px 16px;
+  border:1px solid var(--btnb);border-radius:8px;
+  text-decoration:none;color:var(--main);font-weight:600;
+  background:var(--btn);transition:background .15s,transform .1s;
+}
+.links a:hover{background:var(--hover);transform:translateY(-1px)}
+.badge{display:inline-block;font-size:11px;padding:2px 10px;border-radius:12px;font-weight:700}
 .badge-w{background:#e8f0fe;color:#1a56db}
 .badge-b{background:#333;color:#fff}
 :root[data-theme="dark"] .badge-w{background:#1e3a5f;color:#8bbfff}
 :root[data-theme="dark"] .badge-b{background:#555;color:#eee}
-footer{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+
+footer{text-align:center;padding:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media(max-width:480px){
+  .hero{min-height:55vh}
+  .grid{padding:16px}
+  .card-body{padding:18px}
+}
 </style>
 </head>
 <body>
 <div class="bar">
-  <button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark'">Dark</button>
+  <button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark'">☀ / ☾</button>
 </div>
-<header>
-  <h1>♟ My Openings</h1>
-  <p>Opening repertoire collection</p>
-</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="chess-icon">♟</span>
+    <h1>My Openings</h1>
+    <p>Opening repertoire collection</p>
+  </div>
+  <div class="scroll-hint">▼</div>
+</section>
+
+<div class="section-title">Repertoires</div>
 
 <div class="grid">
 
-  <div class="card" style="cursor:default">
+  <div class="card">
     <div class="card-color" style="background:#333"></div>
     <div class="card-body">
       <h2>Black Sicilian</h2>
-      <div class="sub"><span class="badge badge-b">Black</span>1.e4 c5</div>
+      <div class="sub"><span class="badge badge-b">Black</span> 1.e4 c5</div>
       <p>Sicilian Defence repertoire for Black — 18 chapters covering all major White systems.</p>
       <div class="links">
         <a href="black_sicilian/index.html">Short Variations</a>
@@ -66,12 +146,12 @@ footer{text-align:center;padding:40px;color:var(--muted);font-size:13px}
     </div>
   </div>
 
-  <div class="card" style="cursor:default">
+  <div class="card">
     <div class="card-color" style="background:#2d6da4"></div>
     <div class="card-body">
       <h2>1.e4 e5 2.Nf3</h2>
-      <div class="sub"><span class="badge badge-w">White</span>Italian / Petroff / Philidor</div>
-      <p>White repertoire after 1.e4 e5 2.Nf3 — 9 chapters covering Philidor, Petroff, Elephant Gambit, Italian, and rare lines.</p>
+      <div class="sub"><span class="badge badge-w">White</span> Italian / Petroff / Philidor</div>
+      <p>White repertoire after 1.e4 e5 2.Nf3 — 15 chapters covering Philidor, Petroff, Elephant Gambit, Italian, and rare lines.</p>
       <div class="links">
         <a href="e4e5/index.html">Short Variations</a>
         <a href="e4e5/variations.html">Full Variations</a>
