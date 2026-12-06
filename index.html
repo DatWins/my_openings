@@ -37,7 +37,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#23231f}
 .hero-nav a{
   display:inline-block;
   padding:10px 22px;
-  background:rgba(90,170,170,.55);
+  background:rgba(30,100,160,.6);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,.35);
   border-radius:8px;
@@ -46,23 +46,23 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#23231f}
   text-decoration:none;
   transition:background .2s,transform .15s;
 }
-.hero-nav a:hover{background:rgba(70,150,150,.7);transform:translateY(-2px)}
+.hero-nav a:hover{background:rgba(20,80,140,.75);transform:translateY(-2px)}
 .scroll-arrow{
   position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
-  font-size:36px;color:rgba(90,170,170,.7);
+  font-size:36px;color:rgba(255,255,255,.7);
   animation:bob 2s ease-in-out infinite;
 }
 @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
 
 /* ── Sections ── */
 .section{padding:56px 32px}
-.section:nth-child(odd){background:#3a7c8c;color:#fff}
-.section:nth-child(even){background:#faf5ec;color:#23231f}
+.section:nth-child(odd){background:#1e6090;color:#fff}
+.section:nth-child(even){background:#f5efe6;color:#23231f}
 .section-inner{max-width:720px;margin:0 auto}
 .section h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:6px}
 .section h3{font-size:20px;font-weight:700;margin-bottom:10px}
 .section:nth-child(odd) h3{color:rgba(255,255,255,.85)}
-.section:nth-child(even) h3{color:#3a7c8c}
+.section:nth-child(even) h3{color:#1e6090}
 .section p{font-size:16px;line-height:1.7;margin-bottom:18px}
 .section:nth-child(odd) p{color:rgba(255,255,255,.88)}
 .section:nth-child(even) p{color:#444}
@@ -70,9 +70,9 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#23231f}
   display:inline-block;font-size:12px;padding:3px 12px;
   border-radius:14px;font-weight:700;margin-bottom:14px;
 }
-.badge-w{background:#e8f0fe;color:#1a56db}
+.badge-w{background:#ddeaf5;color:#1a56db}
 .badge-b{background:#333;color:#fff}
-.section:nth-child(odd) .badge-b{background:rgba(0,0,0,.35);color:#fff}
+.section:nth-child(odd) .badge-b{background:rgba(0,0,0,.3);color:#fff}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .section:nth-child(odd) .links a{
   padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;
@@ -84,13 +84,13 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#23231f}
 .section:nth-child(even) .links a{
   padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;
   text-decoration:none;
-  background:#3a7c8c;border:1px solid #3a7c8c;color:#fff;
+  background:#1e6090;border:1px solid #1e6090;color:#fff;
   transition:opacity .2s;
 }
 .section:nth-child(even) .links a:hover{opacity:.85}
 
 /* ── Footer ── */
-footer{text-align:center;padding:36px;color:#aaa;font-size:13px;background:#2a2a2a}
+footer{text-align:center;padding:36px;color:rgba(255,255,255,.6);font-size:13px;background:#153d5e}
 
 @media(max-width:480px){
   .hero-panel{padding:32px 24px 28px}
