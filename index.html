@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Openings</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#fafaf8;--ink:#23231f;--muted:#888;--line:#e0ddd6;
+  --main:#2d6da4;--card:#fff;--cardb:#e0ddd6;--hover:#f0f4f8;
+  --btn:#f5f3ef;--btnb:#ccc9c0;--radius:12px;
+}
+:root[data-theme="dark"]{
+  --paper:#1a1a1a;--ink:#d8d4cf;--muted:#888;--line:#333;
+  --main:#6aafe6;--card:#242424;--cardb:#3a3a3a;--hover:#2a2f35;
+  --btn:#2a2a2a;--btnb:#444;
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:20px 0;text-align:center}
+header h1{font-size:28px;font-weight:700;letter-spacing:-0.5px}
+header p{color:var(--muted);font-size:15px;margin-top:4px}
+.bar{display:flex;justify-content:flex-end;padding:8px 24px;gap:8px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar button{background:var(--btn);border:1px solid var(--btnb);border-radius:7px;padding:5px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+.bar button:hover{background:var(--hover)}
+.grid{max-width:960px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--cardb);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px)}
+.card-color{height:8px}
+.card-body{padding:20px}
+.card-body h2{font-size:18px;font-weight:700;margin-bottom:6px}
+.card-body .sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+.card-body p{font-size:14px;line-height:1.5;color:var(--ink)}
+.links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.links a{font-size:12px;padding:4px 10px;border:1px solid var(--btnb);border-radius:6px;text-decoration:none;color:var(--main);font-weight:600;background:var(--btn)}
+.links a:hover{background:var(--hover)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;margin-right:6px}
+.badge-w{background:#e8f0fe;color:#1a56db}
+.badge-b{background:#333;color:#fff}
+:root[data-theme="dark"] .badge-w{background:#1e3a5f;color:#8bbfff}
+:root[data-theme="dark"] .badge-b{background:#555;color:#eee}
+footer{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark'">Dark</button>
+</div>
+<header>
+  <h1>♟ My Openings</h1>
+  <p>Opening repertoire collection</p>
+</header>
+
+<div class="grid">
+
+  <div class="card" style="cursor:default">
+    <div class="card-color" style="background:#333"></div>
+    <div class="card-body">
+      <h2>Black Sicilian</h2>
+      <div class="sub"><span class="badge badge-b">Black</span>1.e4 c5</div>
+      <p>Sicilian Defence repertoire for Black — 18 chapters covering all major White systems.</p>
+      <div class="links">
+        <a href="black_sicilian/index.html">Short Variations</a>
+        <a href="black_sicilian/variations.html">Full Variations</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="cursor:default">
+    <div class="card-color" style="background:#2d6da4"></div>
+    <div class="card-body">
+      <h2>1.e4 e5 2.Nf3</h2>
+      <div class="sub"><span class="badge badge-w">White</span>Italian / Petroff / Philidor</div>
+      <p>White repertoire after 1.e4 e5 2.Nf3 — 9 chapters covering Philidor, Petroff, Elephant Gambit, Italian, and rare lines.</p>
+      <div class="links">
+        <a href="e4e5/index.html">Short Variations</a>
+        <a href="e4e5/variations.html">Full Variations</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Built with the Lichess Repertoire Builder
+</footer>
+</body>
+</html>
