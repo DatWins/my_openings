@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najdorf Sicilian (5…a6) – Variation Tree</title>
+<style>
+:root{--paper:#fbfaf7;--ink:#1d1f22;--muted:#5d6670;--line:#e2e0da;--side:#f2f0eb;
+--main:#1f4fa3;--var:#2b2f36;--hl:#ffe08a;--hlink:#e8eefb;
+--light:#dee3e6;--dark:#8ca2ad;--lm:rgba(155,199,0,.45);--sel:rgba(20,85,30,.5);
+--btn:#ffffff;--btnb:#cfd5db;
+--fs:21px;--bw:min(44vw, calc(100vh - 290px), 680px)}
+:root[data-theme="dark"]{--paper:#16191d;--ink:#e4e6e9;--muted:#9aa3ad;--line:#2c3238;--side:#1d2126;
+--main:#86b4ff;--var:#d5d9de;--hl:#6b5a1e;--hlink:#25324a;
+--light:#dee3e6;--dark:#8ca2ad;--lm:rgba(155,199,0,.45);--sel:rgba(20,85,30,.5);
+--btn:#232930;--btnb:#3a434c}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:var(--fs);line-height:1.6;color:var(--ink);background:var(--paper)}
+a{color:var(--main);text-decoration:none}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:6px 18px;background:var(--side);border-bottom:1px solid var(--line);height:52px;position:sticky;top:0;z-index:20}
+.top .t{font-weight:700;font-size:17px;font-family:system-ui,sans-serif;color:var(--main);white-space:nowrap}
+.top button{font:inherit;font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;padding:6px 12px;border-radius:7px;border:1px solid var(--btnb);background:var(--btn);color:var(--ink);cursor:pointer;min-width:40px}
+.top button:hover{border-color:var(--main)}
+.top button:hover{filter:brightness(.93)}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:240px 1fr minmax(0,auto);min-height:calc(100vh - 52px)}
+
+/* sidebar */
+nav.toc{background:var(--side);border-right:1px solid var(--line);padding:12px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+nav.toc .h{font-family:system-ui,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:4px 16px 10px}
+nav.toc a{display:block;padding:8px 10px 8px 12px;margin:2px 0;border-radius:6px;border-left:4px solid transparent;font-size:15px;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;line-height:1.35}
+nav.toc a:hover{background:var(--hlink);color:var(--main)}
+nav.toc a.on{background:var(--main);color:#fff;font-weight:700;border-left-color:#f2b500}
+
+/* main content */
+main{padding:24px 32px 80px;max-width:900px;overflow-y:auto}
+main .kicker{font-family:system-ui,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+main h1{font-size:1.5em;margin-bottom:4px;line-height:1.3}
+main .gamehead{font-size:.9em;color:var(--muted);margin-bottom:18px;font-family:system-ui,sans-serif}
+
+/* board panel */
+aside.bp{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:16px;border-left:1px solid var(--line)}
+.bhead{display:flex;gap:8px;margin-bottom:10px;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)}
+.ctrls{display:flex;gap:8px;margin-left:0;margin-top:12px;flex-wrap:wrap}
+.ctrls button{font-size:20px;padding:6px 2px;cursor:pointer;border:1px solid var(--btnb);background:var(--btn);color:var(--ink);border-radius:7px;min-width:48px}
+.ctrls button:hover{border-color:var(--main)}
+.ctrls button:hover{filter:brightness(.93)}
+.msg{margin-top:6px;font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);min-height:1.4em}
+
+/* eval badges */
+.eval-badge{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle;margin-left:3px}
+.eval-badge.eq{background:#e8f5e9;color:#2e7d32}
+.eval-badge.wsl{background:#fff3e0;color:#e65100}
+.eval-badge.bsl{background:#e3f2fd;color:#1565c0}
+.eval-badge.wmod{background:#fbe9e7;color:#bf360c}
+.eval-badge.bmod{background:#e1f5fe;color:#0277bd}
+.eval-badge.wdec{background:#ffebee;color:#c62828}
+.eval-badge.bdec{background:#e8eaf6;color:#283593}
+:root[data-theme="dark"] .eval-badge.eq{background:#1b5e20;color:#a5d6a7}
+:root[data-theme="dark"] .eval-badge.wsl{background:#e65100;color:#ffe0b2}
+:root[data-theme="dark"] .eval-badge.bsl{background:#0d47a1;color:#bbdefb}
+:root[data-theme="dark"] .eval-badge.wmod{background:#bf360c;color:#ffccbc}
+:root[data-theme="dark"] .eval-badge.bmod{background:#01579b;color:#b3e5fc}
+:root[data-theme="dark"] .eval-badge.wdec{background:#b71c1c;color:#ffcdd2}
+:root[data-theme="dark"] .eval-badge.bdec{background:#1a237e;color:#c5cae9}
+
+/* boards */
+.bwrap{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;width:max-content}
+.bd{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;border:2px solid #5b6f79;user-select:none;position:relative;overflow:hidden}
+.sq{position:relative}
+.sq.l{background:var(--light)} .sq.d{background:var(--dark)}
+.sq.lm::after{content:"";position:absolute;inset:0;background:var(--lm)}
+.circ{position:absolute;border-radius:50%;border:3px solid rgba(20,85,30,.8);z-index:3;pointer-events:none}
+.sq.lm-from .circ{inset:15%}
+.sq.lm-to .circ{inset:8%;border-width:4px;border-color:rgba(20,85,30,.9)}
+.pc{position:absolute;inset:0;background-size:100% 100%;z-index:1}
+.rk{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));line-height:1;font-family:system-ui,sans-serif;color:var(--muted);text-align:center;padding-right:5px}
+.fl{grid-column:2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));line-height:1.4;font-family:system-ui,sans-serif;color:var(--muted);text-align:center}
+.rk span{display:flex;align-items:center}
+#live .bd{width:var(--bw);cursor:pointer} #live .rk,#live .fl{font-size:14px}
+
+/* arrow overlays on board */
+.arrow-overlay{position:absolute;inset:0;pointer-events:none;z-index:4}
+.arrow-overlay svg{width:100%;height:100%}
+
+/* ── Variation tree styles ── */
+.var-tree{line-height:1.8}
+
+/* Mainline moves: bold, prominent */
+.var-tree .mv{cursor:pointer;padding:1px 3px;border-radius:3px;font-family:Georgia,serif}
+.var-tree .mv:hover{background:var(--hlink)}
+.var-tree .mv.cur{background:var(--sel);font-weight:700}
+.var-tree .mv.mainline{font-weight:700;color:var(--main)}
+.var-tree .mv.variation{color:var(--var);font-weight:400}
+
+/* Move numbers */
+.var-tree .mn{color:var(--muted);font-weight:400;font-size:.92em}
+
+/* Comments */
+.var-tree .cmt{color:var(--muted);font-style:italic;font-size:.88em;margin:0 2px}
+.root-comment{color:var(--ink);font-size:.95em;line-height:1.6;margin:0 0 1.2em 0;padding:.8em 1em;background:var(--side);border-radius:6px;border-left:3px solid var(--main)}
+
+/* Game reference links */
+.var-tree .game-ref{color:var(--main);font-size:.82em;font-family:system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.var-tree .game-ref:hover{color:var(--ink)}
+
+/* Variation blocks - indented */
+.var-block{margin-left:20px;padding-left:12px;border-left:2px solid var(--line);margin-top:2px;margin-bottom:2px}
+.var-block.depth-1{border-left-color:var(--main)}
+.var-block.depth-2{border-left-color:#8e44ad}
+.var-block.depth-3{border-left-color:#27ae60}
+.var-block.depth-4{border-left-color:#e67e22}
+.var-block.depth-5{border-left-color:#c0392b}
+.var-block.depth-6{border-left-color:#2980b9}
+.var-block.depth-7{border-left-color:#7f8c8d}
+
+/* Collapse/expand toggle */
+.var-toggle{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;color:var(--main);background:var(--hlink);border:1px solid var(--line);border-radius:3px;padding:0 5px;cursor:pointer;margin-right:4px;vertical-align:middle;user-select:none;line-height:1.6}
+.var-toggle:hover{background:var(--sel)}
+
+/* Branch point chips */
+.branch-chips{display:inline-flex;gap:3px;margin:0 2px;vertical-align:middle}
+.branch-chip{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:600;padding:1px 6px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--btn);color:var(--var)}
+.branch-chip:hover{background:var(--hlink);color:var(--main);border-color:var(--main)}
+.branch-chip.active{background:var(--main);color:var(--paper);border-color:var(--main)}
+
+/* Practical setup info */
+.setup-info{font-size:.82em;font-family:system-ui,sans-serif;color:var(--muted);font-style:normal;margin-left:4px}
+.setup-info .plan-moves{font-weight:600}
+.plan-mv{color:var(--main);cursor:pointer;text-decoration:none}
+.plan-mv:hover{text-decoration:underline}
+
+/* responsive */
+.tog{display:none}
+@media (max-width:1100px){
+  .top{height:49px;padding:0 10px;gap:6px}
+  .top button{padding:5px 9px;min-width:0}
+  .tog{display:inline-block}
+  .wrap{grid-template-columns:1fr}
+  nav.toc{display:none}
+  aside.bp{order:-1;position:sticky;top:49px;z-index:10;height:auto;width:auto;border-left:0;border-bottom:1px solid var(--line);background:var(--paper);padding:8px 12px 10px}
+  :root{--bw:min(calc(100vw - 96px), 30vh, 520px);--bw:min(calc(100vw - 96px), 30svh, 520px)}
+  .bhead{font-size:13px;margin-bottom:4px;align-items:baseline}
+  .bhead #who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .bhead b{font-size:15px;white-space:nowrap}
+  #live{display:flex;justify-content:center}
+  #live .rk,#live .fl{font-size:11px}
+  .ctrls,.msg{margin-left:0;justify-content:center;text-align:center}
+  .ctrls{margin-top:8px;gap:6px}
+  .ctrls button{font-size:17px;padding:4px 0;flex:1;max-width:64px}
+  .msg{margin-top:4px;font-size:12px}
+  main{padding:16px 16px 80px}
+  body.hideb #live,body.hideb .bhead{display:none}
+  .var-block{margin-left:12px;padding-left:8px}
+}
+@media (max-width:480px){
+  .top .t{display:none}
+  .var-block{margin-left:8px;padding-left:6px}
+}
+@media (max-width:1100px) and (orientation:landscape) and (max-height:600px){
+  .wrap{grid-template-columns:minmax(0,1fr) auto}
+  aside.bp{order:0;top:49px;height:calc(100vh - 49px);height:calc(100svh - 49px);overflow:auto;border-bottom:0;border-left:1px solid var(--line);
+    display:grid;grid-template-columns:auto 120px;column-gap:10px;align-content:start;padding:6px 10px}
+  :root{--bw:calc(100vh - 49px - 46px);--bw:calc(100svh - 49px - 46px)}
+  .bhead{grid-column:1/-1}
+  #live{grid-column:1;grid-row:2/span 3}
+  .ctrls{grid-column:2;justify-content:flex-start;text-align:left}
+  .ctrls{display:grid;grid-template-columns:1fr 1fr;margin-top:0}
+  .ctrls button{max-width:none}
+  main{padding:14px 16px 60px}
+}
+@media print{
+  .top,nav.toc,aside.bp,.ctrls,.tog{display:none!important}
+  .wrap{display:block!important}
+  main{padding:0!important;max-width:none!important}
+  .var-tree .mv{color:inherit!important;border:none!important}
+}
+</style>
+<style>
+.pc.wP{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.pc.wB{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==')}
+.pc.wN{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==')}
+.pc.wR{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.pc.wQ{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=')}
+.pc.wK{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==')}
+.pc.bP{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.pc.bB{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+')}
+.pc.bN{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==')}
+.pc.bR{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.pc.bQ{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+')}
+.pc.bK{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=')}
+</style>
+<body>
+<div class="top">
+  <a href="../index.html" style="font-weight:700;color:var(--main);text-decoration:none;padding:6px 12px;border:1px solid var(--btnb);border-radius:7px;font-size:14px;white-space:nowrap">◂ Home</a>
+  <a href="index.html" style="font-weight:700;color:var(--main);text-decoration:none;padding:6px 12px;border:1px solid var(--btnb);border-radius:7px;font-size:14px;white-space:nowrap">◂ Short Variations</a>
+  <span class="t">Najdorf: Full Variations</span>
+  <button id="fminus" title="Smaller text">A−</button>
+  <button id="fplus" title="Larger text">A+</button>
+  <button id="dark" title="Dark mode">Dark</button>
+  <button id="collapseAll" title="Collapse all variations">Collapse All</button>
+  <button id="expandAll" title="Expand all variations">Expand All</button>
+  <button id="dlHtml" title="Download HTML">⬇ HTML</button>
+  <button id="bTog" class="tog" title="Show or hide the board">Hide board</button>
+</div>
+<div class="wrap">
+  <nav class="toc">
+    <div class="h">Najdorf Sicilian (5…a6) Chapters</div>
+    <a class="on" data-g="0" onclick="loadChapter(0)">01 Intro</a>
+    <a data-g="1" onclick="loadChapter(1)">02 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 (23.9% total)</a>
+    <a data-g="2" onclick="loadChapter(2)">03 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (18.2% total)</a>
+    <a data-g="3" onclick="loadChapter(3)">04 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 (12.8% total)</a>
+    <a data-g="4" onclick="loadChapter(4)">05 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 (12.7% total)</a>
+    <a data-g="5" onclick="loadChapter(5)">06 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 (9.1% total)</a>
+    <a data-g="6" onclick="loadChapter(6)">07 Structure: Central Majority for Black</a>
+    <a data-g="7" onclick="loadChapter(7)">08 Structure: Central Majority for Black (White c2 e4 f3, Black d6 e5 f7)</a>
+    <a data-g="8" onclick="loadChapter(8)">09 Structure: Central Majority for Black (White c2 e4 f3, Black d6 e6 f7)</a>
+    <a data-g="9" onclick="loadChapter(9)">10 Structure: Central Majority for Black (White c2 e4 f2, Black d6 e5 f7)</a>
+    <a data-g="10" onclick="loadChapter(10)">11 Structure: Central Majority for Black (White c2 e4 f2, Black d6 e6 f7)</a>
+    <a data-g="11" onclick="loadChapter(11)">12 Summary</a>
+  </nav>
+  <main id="content">
+  </main>
+  <aside class="bp">
+    <div class="bhead"><span id="who"></span></div>
+    <div id="live"><div class="bwrap"><div class="rk" id="rk"></div><div class="bd" id="bd"></div><div class="fl" id="fl"></div></div></div>
+    <div class="ctrls">
+      <button id="bStart" title="Start">⏮</button>
+      <button id="bPrev" title="Back">◀</button>
+      <button id="bNext" title="Forward">▶</button>
+      <button id="bEnd" title="End">⏭</button>
+      <button id="bFlip" title="Flip board">⇅</button>
+    </div>
+    <div class="msg" id="status"></div>
+  </aside>
+</div>
+<script>
+var Chess = function(fen) {
+  var BLACK = 'b'
+  var WHITE = 'w'
+
+  var EMPTY = -1
+
+  var PAWN = 'p'
+  var KNIGHT = 'n'
+  var BISHOP = 'b'
+  var ROOK = 'r'
+  var QUEEN = 'q'
+  var KING = 'k'
+
+  var SYMBOLS = 'pnbrqkPNBRQK'
+
+  var DEFAULT_POSITION =
+    'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+
+  var POSSIBLE_RESULTS = ['1-0', '0-1', '1/2-1/2', '*']
+
+  var PAWN_OFFSETS = {
+    b: [16, 32, 17, 15],
+    w: [-16, -32, -17, -15]
+  }
+
+  var PIECE_OFFSETS = {
+    n: [-18, -33, -31, -14, 18, 33, 31, 14],
+    b: [-17, -15, 17, 15],
+    r: [-16, 1, 16, -1],
+    q: [-17, -16, -15, 1, 17, 16, 15, -1],
+    k: [-17, -16, -15, 1, 17, 16, 15, -1]
+  }
+
+  // prettier-ignore
+  var ATTACKS = [
+    20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20, 0,
+     0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+     0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+     0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+     0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+    24,24,24,24,24,24,56,  0, 56,24,24,24,24,24,24, 0,
+     0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+     0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+     0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+     0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+    20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20
+  ];
+
+  // prettier-ignore
+  var RAYS = [
+     17,  0,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0,  0, 15, 0,
+      0, 17,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0, 15,  0, 0,
+      0,  0, 17,  0,  0,  0,  0, 16,  0,  0,  0,  0, 15,  0,  0, 0,
+      0,  0,  0, 17,  0,  0,  0, 16,  0,  0,  0, 15,  0,  0,  0, 0,
+      0,  0,  0,  0, 17,  0,  0, 16,  0,  0, 15,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0, 17,  0, 16,  0, 15,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0,  0, 17, 16, 15,  0,  0,  0,  0,  0,  0, 0,
+      1,  1,  1,  1,  1,  1,  1,  0, -1, -1,  -1,-1, -1, -1, -1, 0,
+      0,  0,  0,  0,  0,  0,-15,-16,-17,  0,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0,-15,  0,-16,  0,-17,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,-15,  0,  0,-16,  0,  0,-17,  0,  0,  0,  0, 0,
+      0,  0,  0,-15,  0,  0,  0,-16,  0,  0,  0,-17,  0,  0,  0, 0,
+      0,  0,-15,  0,  0,  0,  0,-16,  0,  0,  0,  0,-17,  0,  0, 0,
+      0,-15,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,-17,  0, 0,
+    -15,  0,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,  0,-17
+  ];
+
+  var SHIFTS = { p: 0, n: 1, b: 2, r: 3, q: 4, k: 5 }
+
+  var FLAGS = {
+    NORMAL: 'n',
+    CAPTURE: 'c',
+    BIG_PAWN: 'b',
+    EP_CAPTURE: 'e',
+    PROMOTION: 'p',
+    KSIDE_CASTLE: 'k',
+    QSIDE_CASTLE: 'q'
+  }
+
+  var BITS = {
+    NORMAL: 1,
+    CAPTURE: 2,
+    BIG_PAWN: 4,
+    EP_CAPTURE: 8,
+    PROMOTION: 16,
+    KSIDE_CASTLE: 32,
+    QSIDE_CASTLE: 64
+  }
+
+  var RANK_1 = 7
+  var RANK_2 = 6
+  var RANK_3 = 5
+  var RANK_4 = 4
+  var RANK_5 = 3
+  var RANK_6 = 2
+  var RANK_7 = 1
+  var RANK_8 = 0
+
+  // prettier-ignore
+  var SQUARES = {
+    a8:   0, b8:   1, c8:   2, d8:   3, e8:   4, f8:   5, g8:   6, h8:   7,
+    a7:  16, b7:  17, c7:  18, d7:  19, e7:  20, f7:  21, g7:  22, h7:  23,
+    a6:  32, b6:  33, c6:  34, d6:  35, e6:  36, f6:  37, g6:  38, h6:  39,
+    a5:  48, b5:  49, c5:  50, d5:  51, e5:  52, f5:  53, g5:  54, h5:  55,
+    a4:  64, b4:  65, c4:  66, d4:  67, e4:  68, f4:  69, g4:  70, h4:  71,
+    a3:  80, b3:  81, c3:  82, d3:  83, e3:  84, f3:  85, g3:  86, h3:  87,
+    a2:  96, b2:  97, c2:  98, d2:  99, e2: 100, f2: 101, g2: 102, h2: 103,
+    a1: 112, b1: 113, c1: 114, d1: 115, e1: 116, f1: 117, g1: 118, h1: 119
+  };
+
+  var ROOKS = {
+    w: [
+      { square: SQUARES.a1, flag: BITS.QSIDE_CASTLE },
+      { square: SQUARES.h1, flag: BITS.KSIDE_CASTLE }
+    ],
+    b: [
+      { square: SQUARES.a8, flag: BITS.QSIDE_CASTLE },
+      { square: SQUARES.h8, flag: BITS.KSIDE_CASTLE }
+    ]
+  }
+
+  var board = new Array(128)
+  var kings = { w: EMPTY, b: EMPTY }
+  var turn = WHITE
+  var castling = { w: 0, b: 0 }
+  var ep_square = EMPTY
+  var half_moves = 0
+  var move_number = 1
+  var history = []
+  var header = {}
+
+  /* if the user passes in a fen string, load it, else default to
+   * starting position
+   */
+  if (typeof fen === 'undefined') {
+    load(DEFAULT_POSITION)
+  } else {
+    load(fen)
+  }
+
+  function clear(keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    board = new Array(128)
+    kings = { w: EMPTY, b: EMPTY }
+    turn = WHITE
+    castling = { w: 0, b: 0 }
+    ep_square = EMPTY
+    half_moves = 0
+    move_number = 1
+    history = []
+    if (!keep_headers) header = {}
+    update_setup(generate_fen())
+  }
+
+  function reset() {
+    load(DEFAULT_POSITION)
+  }
+
+  function load(fen, keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    var tokens = fen.split(/\s+/)
+    var position = tokens[0]
+    var square = 0
+
+    if (!validate_fen(fen).valid) {
+      return false
+    }
+
+    clear(keep_headers)
+
+    for (var i = 0; i < position.length; i++) {
+      var piece = position.charAt(i)
+
+      if (piece === '/') {
+        square += 8
+      } else if (is_digit(piece)) {
+        square += parseInt(piece, 10)
+      } else {
+        var color = piece < 'a' ? WHITE : BLACK
+        put({ type: piece.toLowerCase(), color: color }, algebraic(square))
+        square++
+      }
+    }
+
+    turn = tokens[1]
+
+    if (tokens[2].indexOf('K') > -1) {
+      castling.w |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('Q') > -1) {
+      castling.w |= BITS.QSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('k') > -1) {
+      castling.b |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('q') > -1) {
+      castling.b |= BITS.QSIDE_CASTLE
+    }
+
+    ep_square = tokens[3] === '-' ? EMPTY : SQUARES[tokens[3]]
+    half_moves = parseInt(tokens[4], 10)
+    move_number = parseInt(tokens[5], 10)
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  /* TODO: this function is pretty much crap - it validates structure but
+   * completely ignores content (e.g. doesn't verify that each side has a king)
+   * ... we should rewrite this, and ditch the silly error_number field while
+   * we're at it
+   */
+  function validate_fen(fen) {
+    var errors = {
+      0: 'No errors.',
+      1: 'FEN string must contain six space-delimited fields.',
+      2: '6th field (move number) must be a positive integer.',
+      3: '5th field (half move counter) must be a non-negative integer.',
+      4: '4th field (en-passant square) is invalid.',
+      5: '3rd field (castling availability) is invalid.',
+      6: '2nd field (side to move) is invalid.',
+      7: "1st field (piece positions) does not contain 8 '/'-delimited rows.",
+      8: '1st field (piece positions) is invalid [consecutive numbers].',
+      9: '1st field (piece positions) is invalid [invalid piece].',
+      10: '1st field (piece positions) is invalid [row too large].',
+      11: 'Illegal en-passant square'
+    }
+
+    /* 1st criterion: 6 space-seperated fields? */
+    var tokens = fen.split(/\s+/)
+    if (tokens.length !== 6) {
+      return { valid: false, error_number: 1, error: errors[1] }
+    }
+
+    /* 2nd criterion: move number field is a integer value > 0? */
+    if (isNaN(tokens[5]) || parseInt(tokens[5], 10) <= 0) {
+      return { valid: false, error_number: 2, error: errors[2] }
+    }
+
+    /* 3rd criterion: half move counter is an integer >= 0? */
+    if (isNaN(tokens[4]) || parseInt(tokens[4], 10) < 0) {
+      return { valid: false, error_number: 3, error: errors[3] }
+    }
+
+    /* 4th criterion: 4th field is a valid e.p.-string? */
+    if (!/^(-|[abcdefgh][36])$/.test(tokens[3])) {
+      return { valid: false, error_number: 4, error: errors[4] }
+    }
+
+    /* 5th criterion: 3th field is a valid castle-string? */
+    if (!/^(KQ?k?q?|Qk?q?|kq?|q|-)$/.test(tokens[2])) {
+      return { valid: false, error_number: 5, error: errors[5] }
+    }
+
+    /* 6th criterion: 2nd field is "w" (white) or "b" (black)? */
+    if (!/^(w|b)$/.test(tokens[1])) {
+      return { valid: false, error_number: 6, error: errors[6] }
+    }
+
+    /* 7th criterion: 1st field contains 8 rows? */
+    var rows = tokens[0].split('/')
+    if (rows.length !== 8) {
+      return { valid: false, error_number: 7, error: errors[7] }
+    }
+
+    /* 8th criterion: every row is valid? */
+    for (var i = 0; i < rows.length; i++) {
+      /* check for right sum of fields AND not two numbers in succession */
+      var sum_fields = 0
+      var previous_was_number = false
+
+      for (var k = 0; k < rows[i].length; k++) {
+        if (!isNaN(rows[i][k])) {
+          if (previous_was_number) {
+            return { valid: false, error_number: 8, error: errors[8] }
+          }
+          sum_fields += parseInt(rows[i][k], 10)
+          previous_was_number = true
+        } else {
+          if (!/^[prnbqkPRNBQK]$/.test(rows[i][k])) {
+            return { valid: false, error_number: 9, error: errors[9] }
+          }
+          sum_fields += 1
+          previous_was_number = false
+        }
+      }
+      if (sum_fields !== 8) {
+        return { valid: false, error_number: 10, error: errors[10] }
+      }
+    }
+
+    if (
+      (tokens[3][1] == '3' && tokens[1] == 'w') ||
+      (tokens[3][1] == '6' && tokens[1] == 'b')
+    ) {
+      return { valid: false, error_number: 11, error: errors[11] }
+    }
+
+    /* everything's okay! */
+    return { valid: true, error_number: 0, error: errors[0] }
+  }
+
+  function generate_fen() {
+    var empty = 0
+    var fen = ''
+
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      if (board[i] == null) {
+        empty++
+      } else {
+        if (empty > 0) {
+          fen += empty
+          empty = 0
+        }
+        var color = board[i].color
+        var piece = board[i].type
+
+        fen += color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+      }
+
+      if ((i + 1) & 0x88) {
+        if (empty > 0) {
+          fen += empty
+        }
+
+        if (i !== SQUARES.h1) {
+          fen += '/'
+        }
+
+        empty = 0
+        i += 8
+      }
+    }
+
+    var cflags = ''
+    if (castling[WHITE] & BITS.KSIDE_CASTLE) {
+      cflags += 'K'
+    }
+    if (castling[WHITE] & BITS.QSIDE_CASTLE) {
+      cflags += 'Q'
+    }
+    if (castling[BLACK] & BITS.KSIDE_CASTLE) {
+      cflags += 'k'
+    }
+    if (castling[BLACK] & BITS.QSIDE_CASTLE) {
+      cflags += 'q'
+    }
+
+    /* do we have an empty castling flag? */
+    cflags = cflags || '-'
+    var epflags = ep_square === EMPTY ? '-' : algebraic(ep_square)
+
+    return [fen, turn, cflags, epflags, half_moves, move_number].join(' ')
+  }
+
+  function set_header(args) {
+    for (var i = 0; i < args.length; i += 2) {
+      if (typeof args[i] === 'string' && typeof args[i + 1] === 'string') {
+        header[args[i]] = args[i + 1]
+      }
+    }
+    return header
+  }
+
+  /* called when the initial board setup is changed with put() or remove().
+   * modifies the SetUp and FEN properties of the header object.  if the FEN is
+   * equal to the default position, the SetUp and FEN are deleted
+   * the setup is only updated if history.length is zero, ie moves haven't been
+   * made.
+   */
+  function update_setup(fen) {
+    if (history.length > 0) return
+
+    if (fen !== DEFAULT_POSITION) {
+      header['SetUp'] = '1'
+      header['FEN'] = fen
+    } else {
+      delete header['SetUp']
+      delete header['FEN']
+    }
+  }
+
+  function get(square) {
+    var piece = board[SQUARES[square]]
+    return piece ? { type: piece.type, color: piece.color } : null
+  }
+
+  function put(piece, square) {
+    /* check for valid piece object */
+    if (!('type' in piece && 'color' in piece)) {
+      return false
+    }
+
+    /* check for piece */
+    if (SYMBOLS.indexOf(piece.type.toLowerCase()) === -1) {
+      return false
+    }
+
+    /* check for valid square */
+    if (!(square in SQUARES)) {
+      return false
+    }
+
+    var sq = SQUARES[square]
+
+    /* don't let the user place more than one king */
+    if (
+      piece.type == KING &&
+      !(kings[piece.color] == EMPTY || kings[piece.color] == sq)
+    ) {
+      return false
+    }
+
+    board[sq] = { type: piece.type, color: piece.color }
+    if (piece.type === KING) {
+      kings[piece.color] = sq
+    }
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  function remove(square) {
+    var piece = get(square)
+    board[SQUARES[square]] = null
+    if (piece && piece.type === KING) {
+      kings[piece.color] = EMPTY
+    }
+
+    update_setup(generate_fen())
+
+    return piece
+  }
+
+  function build_move(board, from, to, flags, promotion) {
+    var move = {
+      color: turn,
+      from: from,
+      to: to,
+      flags: flags,
+      piece: board[from].type
+    }
+
+    if (promotion) {
+      move.flags |= BITS.PROMOTION
+      move.promotion = promotion
+    }
+
+    if (board[to]) {
+      move.captured = board[to].type
+    } else if (flags & BITS.EP_CAPTURE) {
+      move.captured = PAWN
+    }
+    return move
+  }
+
+  function generate_moves(options) {
+    function add_move(board, moves, from, to, flags) {
+      /* if pawn promotion */
+      if (
+        board[from].type === PAWN &&
+        (rank(to) === RANK_8 || rank(to) === RANK_1)
+      ) {
+        var pieces = [QUEEN, ROOK, BISHOP, KNIGHT]
+        for (var i = 0, len = pieces.length; i < len; i++) {
+          moves.push(build_move(board, from, to, flags, pieces[i]))
+        }
+      } else {
+        moves.push(build_move(board, from, to, flags))
+      }
+    }
+
+    var moves = []
+    var us = turn
+    var them = swap_color(us)
+    var second_rank = { b: RANK_7, w: RANK_2 }
+
+    var first_sq = SQUARES.a8
+    var last_sq = SQUARES.h1
+    var single_square = false
+
+    /* do we want legal moves? */
+    var legal =
+      typeof options !== 'undefined' && 'legal' in options
+        ? options.legal
+        : true
+
+    /* are we generating moves for a single square? */
+    if (typeof options !== 'undefined' && 'square' in options) {
+      if (options.square in SQUARES) {
+        first_sq = last_sq = SQUARES[options.square]
+        single_square = true
+      } else {
+        /* invalid square */
+        return []
+      }
+    }
+
+    for (var i = first_sq; i <= last_sq; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece == null || piece.color !== us) {
+        continue
+      }
+
+      if (piece.type === PAWN) {
+        /* single square, non-capturing */
+        var square = i + PAWN_OFFSETS[us][0]
+        if (board[square] == null) {
+          add_move(board, moves, i, square, BITS.NORMAL)
+
+          /* double square */
+          var square = i + PAWN_OFFSETS[us][1]
+          if (second_rank[us] === rank(i) && board[square] == null) {
+            add_move(board, moves, i, square, BITS.BIG_PAWN)
+          }
+        }
+
+        /* pawn captures */
+        for (j = 2; j < 4; j++) {
+          var square = i + PAWN_OFFSETS[us][j]
+          if (square & 0x88) continue
+
+          if (board[square] != null && board[square].color === them) {
+            add_move(board, moves, i, square, BITS.CAPTURE)
+          } else if (square === ep_square) {
+            add_move(board, moves, i, ep_square, BITS.EP_CAPTURE)
+          }
+        }
+      } else {
+        for (var j = 0, len = PIECE_OFFSETS[piece.type].length; j < len; j++) {
+          var offset = PIECE_OFFSETS[piece.type][j]
+          var square = i
+
+          while (true) {
+            square += offset
+            if (square & 0x88) break
+
+            if (board[square] == null) {
+              add_move(board, moves, i, square, BITS.NORMAL)
+            } else {
+              if (board[square].color === us) break
+              add_move(board, moves, i, square, BITS.CAPTURE)
+              break
+            }
+
+            /* break, if knight or king */
+            if (piece.type === 'n' || piece.type === 'k') break
+          }
+        }
+      }
+    }
+
+    /* check for castling if: a) we're generating all moves, or b) we're doing
+     * single square move generation on the king's square
+     */
+    if (!single_square || last_sq === kings[us]) {
+      /* king-side castling */
+      if (castling[us] & BITS.KSIDE_CASTLE) {
+        var castling_from = kings[us]
+        var castling_to = castling_from + 2
+
+        if (
+          board[castling_from + 1] == null &&
+          board[castling_to] == null &&
+          !attacked(them, kings[us]) &&
+          !attacked(them, castling_from + 1) &&
+          !attacked(them, castling_to)
+        ) {
+          add_move(board, moves, kings[us], castling_to, BITS.KSIDE_CASTLE)
+        }
+      }
+
+      /* queen-side castling */
+      if (castling[us] & BITS.QSIDE_CASTLE) {
+        var castling_from = kings[us]
+        var castling_to = castling_from - 2
+
+        if (
+          board[castling_from - 1] == null &&
+          board[castling_from - 2] == null &&
+          board[castling_from - 3] == null &&
+          !attacked(them, kings[us]) &&
+          !attacked(them, castling_from - 1) &&
+          !attacked(them, castling_to)
+        ) {
+          add_move(board, moves, kings[us], castling_to, BITS.QSIDE_CASTLE)
+        }
+      }
+    }
+
+    /* return all pseudo-legal moves (this includes moves that allow the king
+     * to be captured)
+     */
+    if (!legal) {
+      return moves
+    }
+
+    /* filter out illegal moves */
+    var legal_moves = []
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(us)) {
+        legal_moves.push(moves[i])
+      }
+      undo_move()
+    }
+
+    return legal_moves
+  }
+
+  /* convert a move from 0x88 coordinates to Standard Algebraic Notation
+   * (SAN)
+   *
+   * @param {boolean} sloppy Use the sloppy SAN generator to work around over
+   * disambiguation bugs in Fritz and Chessbase.  See below:
+   *
+   * r1bqkbnr/ppp2ppp/2n5/1B1pP3/4P3/8/PPPP2PP/RNBQK1NR b KQkq - 2 4
+   * 4. ... Nge7 is overly disambiguated because the knight on c6 is pinned
+   * 4. ... Ne7 is technically the valid SAN
+   */
+  function move_to_san(move, sloppy) {
+    var output = ''
+
+    if (move.flags & BITS.KSIDE_CASTLE) {
+      output = 'O-O'
+    } else if (move.flags & BITS.QSIDE_CASTLE) {
+      output = 'O-O-O'
+    } else {
+      var disambiguator = get_disambiguator(move, sloppy)
+
+      if (move.piece !== PAWN) {
+        output += move.piece.toUpperCase() + disambiguator
+      }
+
+      if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+        if (move.piece === PAWN) {
+          output += algebraic(move.from)[0]
+        }
+        output += 'x'
+      }
+
+      output += algebraic(move.to)
+
+      if (move.flags & BITS.PROMOTION) {
+        output += '=' + move.promotion.toUpperCase()
+      }
+    }
+
+    make_move(move)
+    if (in_check()) {
+      if (in_checkmate()) {
+        output += '#'
+      } else {
+        output += '+'
+      }
+    }
+    undo_move()
+
+    return output
+  }
+
+  // parses all of the decorators out of a SAN string
+  function stripped_san(move) {
+    return move.replace(/=/, '').replace(/[+#]?[?!]*$/, '')
+  }
+
+  function attacked(color, square) {
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      /* if empty square or wrong color */
+      if (board[i] == null || board[i].color !== color) continue
+
+      var piece = board[i]
+      var difference = i - square
+      var index = difference + 119
+
+      if (ATTACKS[index] & (1 << SHIFTS[piece.type])) {
+        if (piece.type === PAWN) {
+          if (difference > 0) {
+            if (piece.color === WHITE) return true
+          } else {
+            if (piece.color === BLACK) return true
+          }
+          continue
+        }
+
+        /* if the piece is a knight or a king */
+        if (piece.type === 'n' || piece.type === 'k') return true
+
+        var offset = RAYS[index]
+        var j = i + offset
+
+        var blocked = false
+        while (j !== square) {
+          if (board[j] != null) {
+            blocked = true
+            break
+          }
+          j += offset
+        }
+
+        if (!blocked) return true
+      }
+    }
+
+    return false
+  }
+
+  function king_attacked(color) {
+    return attacked(swap_color(color), kings[color])
+  }
+
+  function in_check() {
+    return king_attacked(turn)
+  }
+
+  function in_checkmate() {
+    return in_check() && generate_moves().length === 0
+  }
+
+  function in_stalemate() {
+    return !in_check() && generate_moves().length === 0
+  }
+
+  function insufficient_material() {
+    var pieces = {}
+    var bishops = []
+    var num_pieces = 0
+    var sq_color = 0
+
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      sq_color = (sq_color + 1) % 2
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece) {
+        pieces[piece.type] = piece.type in pieces ? pieces[piece.type] + 1 : 1
+        if (piece.type === BISHOP) {
+          bishops.push(sq_color)
+        }
+        num_pieces++
+      }
+    }
+
+    /* k vs. k */
+    if (num_pieces === 2) {
+      return true
+    } else if (
+      /* k vs. kn .... or .... k vs. kb */
+      num_pieces === 3 &&
+      (pieces[BISHOP] === 1 || pieces[KNIGHT] === 1)
+    ) {
+      return true
+    } else if (num_pieces === pieces[BISHOP] + 2) {
+      /* kb vs. kb where any number of bishops are all on the same color */
+      var sum = 0
+      var len = bishops.length
+      for (var i = 0; i < len; i++) {
+        sum += bishops[i]
+      }
+      if (sum === 0 || sum === len) {
+        return true
+      }
+    }
+
+    return false
+  }
+
+  function in_threefold_repetition() {
+    /* TODO: while this function is fine for casual use, a better
+     * implementation would use a Zobrist key (instead of FEN). the
+     * Zobrist key would be maintained in the make_move/undo_move functions,
+     * avoiding the costly that we do below.
+     */
+    var moves = []
+    var positions = {}
+    var repetition = false
+
+    while (true) {
+      var move = undo_move()
+      if (!move) break
+      moves.push(move)
+    }
+
+    while (true) {
+      /* remove the last two fields in the FEN string, they're not needed
+       * when checking for draw by rep */
+      var fen = generate_fen()
+        .split(' ')
+        .slice(0, 4)
+        .join(' ')
+
+      /* has the position occurred three or move times */
+      positions[fen] = fen in positions ? positions[fen] + 1 : 1
+      if (positions[fen] >= 3) {
+        repetition = true
+      }
+
+      if (!moves.length) {
+        break
+      }
+      make_move(moves.pop())
+    }
+
+    return repetition
+  }
+
+  function push(move) {
+    history.push({
+      move: move,
+      kings: { b: kings.b, w: kings.w },
+      turn: turn,
+      castling: { b: castling.b, w: castling.w },
+      ep_square: ep_square,
+      half_moves: half_moves,
+      move_number: move_number
+    })
+  }
+
+  function make_move(move) {
+    var us = turn
+    var them = swap_color(us)
+    push(move)
+
+    board[move.to] = board[move.from]
+    board[move.from] = null
+
+    /* if ep capture, remove the captured pawn */
+    if (move.flags & BITS.EP_CAPTURE) {
+      if (turn === BLACK) {
+        board[move.to - 16] = null
+      } else {
+        board[move.to + 16] = null
+      }
+    }
+
+    /* if pawn promotion, replace with new piece */
+    if (move.flags & BITS.PROMOTION) {
+      board[move.to] = { type: move.promotion, color: us }
+    }
+
+    /* if we moved the king */
+    if (board[move.to].type === KING) {
+      kings[board[move.to].color] = move.to
+
+      /* if we castled, move the rook next to the king */
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        var castling_to = move.to - 1
+        var castling_from = move.to + 1
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        var castling_to = move.to + 1
+        var castling_from = move.to - 2
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      }
+
+      /* turn off castling */
+      castling[us] = ''
+    }
+
+    /* turn off castling if we move a rook */
+    if (castling[us]) {
+      for (var i = 0, len = ROOKS[us].length; i < len; i++) {
+        if (
+          move.from === ROOKS[us][i].square &&
+          castling[us] & ROOKS[us][i].flag
+        ) {
+          castling[us] ^= ROOKS[us][i].flag
+          break
+        }
+      }
+    }
+
+    /* turn off castling if we capture a rook */
+    if (castling[them]) {
+      for (var i = 0, len = ROOKS[them].length; i < len; i++) {
+        if (
+          move.to === ROOKS[them][i].square &&
+          castling[them] & ROOKS[them][i].flag
+        ) {
+          castling[them] ^= ROOKS[them][i].flag
+          break
+        }
+      }
+    }
+
+    /* if big pawn move, update the en passant square */
+    if (move.flags & BITS.BIG_PAWN) {
+      if (turn === 'b') {
+        ep_square = move.to - 16
+      } else {
+        ep_square = move.to + 16
+      }
+    } else {
+      ep_square = EMPTY
+    }
+
+    /* reset the 50 move counter if a pawn is moved or a piece is captured */
+    if (move.piece === PAWN) {
+      half_moves = 0
+    } else if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+      half_moves = 0
+    } else {
+      half_moves++
+    }
+
+    if (turn === BLACK) {
+      move_number++
+    }
+    turn = swap_color(turn)
+  }
+
+  function undo_move() {
+    var old = history.pop()
+    if (old == null) {
+      return null
+    }
+
+    var move = old.move
+    kings = old.kings
+    turn = old.turn
+    castling = old.castling
+    ep_square = old.ep_square
+    half_moves = old.half_moves
+    move_number = old.move_number
+
+    var us = turn
+    var them = swap_color(turn)
+
+    board[move.from] = board[move.to]
+    board[move.from].type = move.piece // to undo any promotions
+    board[move.to] = null
+
+    if (move.flags & BITS.CAPTURE) {
+      board[move.to] = { type: move.captured, color: them }
+    } else if (move.flags & BITS.EP_CAPTURE) {
+      var index
+      if (us === BLACK) {
+        index = move.to - 16
+      } else {
+        index = move.to + 16
+      }
+      board[index] = { type: PAWN, color: them }
+    }
+
+    if (move.flags & (BITS.KSIDE_CASTLE | BITS.QSIDE_CASTLE)) {
+      var castling_to, castling_from
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        castling_to = move.to + 1
+        castling_from = move.to - 1
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        castling_to = move.to - 2
+        castling_from = move.to + 1
+      }
+
+      board[castling_to] = board[castling_from]
+      board[castling_from] = null
+    }
+
+    return move
+  }
+
+  /* this function is used to uniquely identify ambiguous moves */
+  function get_disambiguator(move, sloppy) {
+    var moves = generate_moves({ legal: !sloppy })
+
+    var from = move.from
+    var to = move.to
+    var piece = move.piece
+
+    var ambiguities = 0
+    var same_rank = 0
+    var same_file = 0
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      var ambig_from = moves[i].from
+      var ambig_to = moves[i].to
+      var ambig_piece = moves[i].piece
+
+      /* if a move of the same piece type ends on the same to square, we'll
+       * need to add a disambiguator to the algebraic notation
+       */
+      if (piece === ambig_piece && from !== ambig_from && to === ambig_to) {
+        ambiguities++
+
+        if (rank(from) === rank(ambig_from)) {
+          same_rank++
+        }
+
+        if (file(from) === file(ambig_from)) {
+          same_file++
+        }
+      }
+    }
+
+    if (ambiguities > 0) {
+      /* if there exists a similar moving piece on the same rank and file as
+       * the move in question, use the square as the disambiguator
+       */
+      if (same_rank > 0 && same_file > 0) {
+        return algebraic(from)
+      } else if (same_file > 0) {
+        /* if the moving piece rests on the same file, use the rank symbol as the
+         * disambiguator
+         */
+        return algebraic(from).charAt(1)
+      } else {
+        /* else use the file symbol */
+        return algebraic(from).charAt(0)
+      }
+    }
+
+    return ''
+  }
+
+  function ascii() {
+    var s = '   +------------------------+\n'
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      /* display the rank */
+      if (file(i) === 0) {
+        s += ' ' + '87654321'[rank(i)] + ' |'
+      }
+
+      /* empty piece */
+      if (board[i] == null) {
+        s += ' . '
+      } else {
+        var piece = board[i].type
+        var color = board[i].color
+        var symbol = color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+        s += ' ' + symbol + ' '
+      }
+
+      if ((i + 1) & 0x88) {
+        s += '|\n'
+        i += 8
+      }
+    }
+    s += '   +------------------------+\n'
+    s += '     a  b  c  d  e  f  g  h\n'
+
+    return s
+  }
+
+  // convert a move from Standard Algebraic Notation (SAN) to 0x88 coordinates
+  function move_from_san(move, sloppy) {
+    // strip off any move decorations: e.g Nf3+?!
+    var clean_move = stripped_san(move)
+
+    // if we're using the sloppy parser run a regex to grab piece, to, and from
+    // this should parse invalid SAN like: Pe2-e4, Rc1c4, Qf3xf7
+    if (sloppy) {
+      var matches = clean_move.match(
+        /([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/
+      )
+      if (matches) {
+        var piece = matches[1]
+        var from = matches[2]
+        var to = matches[3]
+        var promotion = matches[4]
+      }
+    }
+
+    var moves = generate_moves()
+    for (var i = 0, len = moves.length; i < len; i++) {
+      // try the strict parser first, then the sloppy parser if requested
+      // by the user
+      if (
+        clean_move === stripped_san(move_to_san(moves[i])) ||
+        (sloppy && clean_move === stripped_san(move_to_san(moves[i], true)))
+      ) {
+        return moves[i]
+      } else {
+        if (
+          matches &&
+          (!piece || piece.toLowerCase() == moves[i].piece) &&
+          SQUARES[from] == moves[i].from &&
+          SQUARES[to] == moves[i].to &&
+          (!promotion || promotion.toLowerCase() == moves[i].promotion)
+        ) {
+          return moves[i]
+        }
+      }
+    }
+
+    return null
+  }
+
+  /*****************************************************************************
+   * UTILITY FUNCTIONS
+   ****************************************************************************/
+  function rank(i) {
+    return i >> 4
+  }
+
+  function file(i) {
+    return i & 15
+  }
+
+  function algebraic(i) {
+    var f = file(i),
+      r = rank(i)
+    return 'abcdefgh'.substring(f, f + 1) + '87654321'.substring(r, r + 1)
+  }
+
+  function swap_color(c) {
+    return c === WHITE ? BLACK : WHITE
+  }
+
+  function is_digit(c) {
+    return '0123456789'.indexOf(c) !== -1
+  }
+
+  /* pretty = external move object */
+  function make_pretty(ugly_move) {
+    var move = clone(ugly_move)
+    move.san = move_to_san(move, false)
+    move.to = algebraic(move.to)
+    move.from = algebraic(move.from)
+
+    var flags = ''
+
+    for (var flag in BITS) {
+      if (BITS[flag] & move.flags) {
+        flags += FLAGS[flag]
+      }
+    }
+    move.flags = flags
+
+    return move
+  }
+
+  function clone(obj) {
+    var dupe = obj instanceof Array ? [] : {}
+
+    for (var property in obj) {
+      if (typeof property === 'object') {
+        dupe[property] = clone(obj[property])
+      } else {
+        dupe[property] = obj[property]
+      }
+    }
+
+    return dupe
+  }
+
+  function trim(str) {
+    return str.replace(/^\s+|\s+$/g, '')
+  }
+
+  /*****************************************************************************
+   * DEBUGGING UTILITIES
+   ****************************************************************************/
+  function perft(depth) {
+    var moves = generate_moves({ legal: false })
+    var nodes = 0
+    var color = turn
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(color)) {
+        if (depth - 1 > 0) {
+          var child_nodes = perft(depth - 1)
+          nodes += child_nodes
+        } else {
+          nodes++
+        }
+      }
+      undo_move()
+    }
+
+    return nodes
+  }
+
+  return {
+    /***************************************************************************
+     * PUBLIC CONSTANTS (is there a better way to do this?)
+     **************************************************************************/
+    WHITE: WHITE,
+    BLACK: BLACK,
+    PAWN: PAWN,
+    KNIGHT: KNIGHT,
+    BISHOP: BISHOP,
+    ROOK: ROOK,
+    QUEEN: QUEEN,
+    KING: KING,
+    SQUARES: (function() {
+      /* from the ECMA-262 spec (section 12.6.4):
+       * "The mechanics of enumerating the properties ... is
+       * implementation dependent"
+       * so: for (var sq in SQUARES) { keys.push(sq); } might not be
+       * ordered correctly
+       */
+      var keys = []
+      for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+        if (i & 0x88) {
+          i += 7
+          continue
+        }
+        keys.push(algebraic(i))
+      }
+      return keys
+    })(),
+    FLAGS: FLAGS,
+
+    /***************************************************************************
+     * PUBLIC API
+     **************************************************************************/
+    load: function(fen) {
+      return load(fen)
+    },
+
+    reset: function() {
+      return reset()
+    },
+
+    moves: function(options) {
+      /* The internal representation of a chess move is in 0x88 format, and
+       * not meant to be human-readable.  The code below converts the 0x88
+       * square coordinates to algebraic coordinates.  It also prunes an
+       * unnecessary move keys resulting from a verbose call.
+       */
+
+      var ugly_moves = generate_moves(options)
+      var moves = []
+
+      for (var i = 0, len = ugly_moves.length; i < len; i++) {
+        /* does the user want a full move object (most likely not), or just
+         * SAN
+         */
+        if (
+          typeof options !== 'undefined' &&
+          'verbose' in options &&
+          options.verbose
+        ) {
+          moves.push(make_pretty(ugly_moves[i]))
+        } else {
+          moves.push(move_to_san(ugly_moves[i], false))
+        }
+      }
+
+      return moves
+    },
+
+    in_check: function() {
+      return in_check()
+    },
+
+    in_checkmate: function() {
+      return in_checkmate()
+    },
+
+    in_stalemate: function() {
+      return in_stalemate()
+    },
+
+    in_draw: function() {
+      return (
+        half_moves >= 100 ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    insufficient_material: function() {
+      return insufficient_material()
+    },
+
+    in_threefold_repetition: function() {
+      return in_threefold_repetition()
+    },
+
+    game_over: function() {
+      return (
+        half_moves >= 100 ||
+        in_checkmate() ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    validate_fen: function(fen) {
+      return validate_fen(fen)
+    },
+
+    fen: function() {
+      return generate_fen()
+    },
+
+    board: function() {
+      var output = [],
+        row = []
+
+      for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+        if (board[i] == null) {
+          row.push(null)
+        } else {
+          row.push({ type: board[i].type, color: board[i].color })
+        }
+        if ((i + 1) & 0x88) {
+          output.push(row)
+          row = []
+          i += 8
+        }
+      }
+
+      return output
+    },
+
+    pgn: function(options) {
+      /* using the specification from http://www.chessclub.com/help/PGN-spec
+       * example for html usage: .pgn({ max_width: 72, newline_char: "<br />" })
+       */
+      var newline =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\n'
+      var max_width =
+        typeof options === 'object' && typeof options.max_width === 'number'
+          ? options.max_width
+          : 0
+      var result = []
+      var header_exists = false
+
+      /* add the PGN header headerrmation */
+      for (var i in header) {
+        /* TODO: order of enumerated properties in header object is not
+         * guaranteed, see ECMA-262 spec (section 12.6.4)
+         */
+        result.push('[' + i + ' "' + header[i] + '"]' + newline)
+        header_exists = true
+      }
+
+      if (header_exists && history.length) {
+        result.push(newline)
+      }
+
+      /* pop all of history onto reversed_history */
+      var reversed_history = []
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      var moves = []
+      var move_string = ''
+
+      /* build the list of moves.  a move_string looks like: "3. e3 e6" */
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+
+        /* if the position started with black to move, start PGN with 1. ... */
+        if (!history.length && move.color === 'b') {
+          move_string = move_number + '. ...'
+        } else if (move.color === 'w') {
+          /* store the previous generated move_string if we have one */
+          if (move_string.length) {
+            moves.push(move_string)
+          }
+          move_string = move_number + '.'
+        }
+
+        move_string = move_string + ' ' + move_to_san(move, false)
+        make_move(move)
+      }
+
+      /* are there any other leftover moves? */
+      if (move_string.length) {
+        moves.push(move_string)
+      }
+
+      /* is there a result? */
+      if (typeof header.Result !== 'undefined') {
+        moves.push(header.Result)
+      }
+
+      /* history should be back to what is was before we started generating PGN,
+       * so join together moves
+       */
+      if (max_width === 0) {
+        return result.join('') + moves.join(' ')
+      }
+
+      /* wrap the PGN output at max_width */
+      var current_width = 0
+      for (var i = 0; i < moves.length; i++) {
+        /* if the current move will push past max_width */
+        if (current_width + moves[i].length > max_width && i !== 0) {
+          /* don't end the line with whitespace */
+          if (result[result.length - 1] === ' ') {
+            result.pop()
+          }
+
+          result.push(newline)
+          current_width = 0
+        } else if (i !== 0) {
+          result.push(' ')
+          current_width++
+        }
+        result.push(moves[i])
+        current_width += moves[i].length
+      }
+
+      return result.join('')
+    },
+
+    load_pgn: function(pgn, options) {
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      function mask(str) {
+        return str.replace(/\\/g, '\\')
+      }
+
+      function has_keys(object) {
+        for (var key in object) {
+          return true
+        }
+        return false
+      }
+
+      function parse_pgn_header(header, options) {
+        var newline_char =
+          typeof options === 'object' &&
+          typeof options.newline_char === 'string'
+            ? options.newline_char
+            : '\r?\n'
+        var header_obj = {}
+        var headers = header.split(new RegExp(mask(newline_char)))
+        var key = ''
+        var value = ''
+
+        for (var i = 0; i < headers.length; i++) {
+          key = headers[i].replace(/^\[([A-Z][A-Za-z]*)\s.*\]$/, '$1')
+          value = headers[i].replace(/^\[[A-Za-z]+\s"(.*)"\]$/, '$1')
+          if (trim(key).length > 0) {
+            header_obj[key] = value
+          }
+        }
+
+        return header_obj
+      }
+
+      var newline_char =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\r?\n'
+
+      // RegExp to split header. Takes advantage of the fact that header and movetext
+      // will always have a blank line between them (ie, two newline_char's).
+      // With default newline_char, will equal: /^(\[((?:\r?\n)|.)*\])(?:\r?\n){2}/
+      var header_regex = new RegExp(
+        '^(\\[((?:' +
+          mask(newline_char) +
+          ')|.)*\\])' +
+          '(?:' +
+          mask(newline_char) +
+          '){2}'
+      )
+
+      // If no header given, begin with moves.
+      var header_string = header_regex.test(pgn)
+        ? header_regex.exec(pgn)[1]
+        : ''
+
+      // Put the board in the starting position
+      reset()
+
+      /* parse PGN header */
+      var headers = parse_pgn_header(header_string, options)
+      for (var key in headers) {
+        set_header([key, headers[key]])
+      }
+
+      /* load the starting position indicated by [Setup '1'] and
+       * [FEN position] */
+      if (headers['SetUp'] === '1') {
+        if (!('FEN' in headers && load(headers['FEN'], true))) {
+          // second argument to load: don't clear the headers
+          return false
+        }
+      }
+
+      /* delete header to get the moves */
+      var ms = pgn
+        .replace(header_string, '')
+        .replace(new RegExp(mask(newline_char), 'g'), ' ')
+
+      /* delete comments */
+      ms = ms.replace(/(\{[^}]+\})+?/g, '')
+
+      /* delete recursive annotation variations */
+      var rav_regex = /(\([^\(\)]+\))+?/g
+      while (rav_regex.test(ms)) {
+        ms = ms.replace(rav_regex, '')
+      }
+
+      /* delete move numbers */
+      ms = ms.replace(/\d+\.(\.\.)?/g, '')
+
+      /* delete ... indicating black to move */
+      ms = ms.replace(/\.\.\./g, '')
+
+      /* delete numeric annotation glyphs */
+      ms = ms.replace(/\$\d+/g, '')
+
+      /* trim and get array of moves */
+      var moves = trim(ms).split(new RegExp(/\s+/))
+
+      /* delete empty entries */
+      moves = moves
+        .join(',')
+        .replace(/,,+/g, ',')
+        .split(',')
+      var move = ''
+
+      for (var half_move = 0; half_move < moves.length - 1; half_move++) {
+        move = move_from_san(moves[half_move], sloppy)
+
+        /* move not possible! (don't clear the board to examine to show the
+         * latest valid position)
+         */
+        if (move == null) {
+          return false
+        } else {
+          make_move(move)
+        }
+      }
+
+      /* examine last move */
+      move = moves[moves.length - 1]
+      if (POSSIBLE_RESULTS.indexOf(move) > -1) {
+        if (has_keys(header) && typeof header.Result === 'undefined') {
+          set_header(['Result', move])
+        }
+      } else {
+        move = move_from_san(move, sloppy)
+        if (move == null) {
+          return false
+        } else {
+          make_move(move)
+        }
+      }
+      return true
+    },
+
+    header: function() {
+      return set_header(arguments)
+    },
+
+    ascii: function() {
+      return ascii()
+    },
+
+    turn: function() {
+      return turn
+    },
+
+    move: function(move, options) {
+      /* The move function can be called with in the following parameters:
+       *
+       * .move('Nxb7')      <- where 'move' is a case-sensitive SAN string
+       *
+       * .move({ from: 'h7', <- where the 'move' is a move object (additional
+       *         to :'h8',      fields are ignored)
+       *         promotion: 'q',
+       *      })
+       */
+
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      var move_obj = null
+
+      if (typeof move === 'string') {
+        move_obj = move_from_san(move, sloppy)
+      } else if (typeof move === 'object') {
+        var moves = generate_moves()
+
+        /* convert the pretty move object to an ugly move object */
+        for (var i = 0, len = moves.length; i < len; i++) {
+          if (
+            move.from === algebraic(moves[i].from) &&
+            move.to === algebraic(moves[i].to) &&
+            (!('promotion' in moves[i]) ||
+              move.promotion === moves[i].promotion)
+          ) {
+            move_obj = moves[i]
+            break
+          }
+        }
+      }
+
+      /* failed to find move */
+      if (!move_obj) {
+        return null
+      }
+
+      /* need to make a copy of move because we can't generate SAN after the
+       * move is made
+       */
+      var pretty_move = make_pretty(move_obj)
+
+      make_move(move_obj)
+
+      return pretty_move
+    },
+
+    undo: function() {
+      var move = undo_move()
+      return move ? make_pretty(move) : null
+    },
+
+    clear: function() {
+      return clear()
+    },
+
+    put: function(piece, square) {
+      return put(piece, square)
+    },
+
+    get: function(square) {
+      return get(square)
+    },
+
+    remove: function(square) {
+      return remove(square)
+    },
+
+    perft: function(depth) {
+      return perft(depth)
+    },
+
+    square_color: function(square) {
+      if (square in SQUARES) {
+        var sq_0x88 = SQUARES[square]
+        return (rank(sq_0x88) + file(sq_0x88)) % 2 === 0 ? 'light' : 'dark'
+      }
+
+      return null
+    },
+
+    history: function(options) {
+      var reversed_history = []
+      var move_history = []
+      var verbose =
+        typeof options !== 'undefined' &&
+        'verbose' in options &&
+        options.verbose
+
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+        if (verbose) {
+          move_history.push(make_pretty(move))
+        } else {
+          move_history.push(move_to_san(move))
+        }
+        make_move(move)
+      }
+
+      return move_history
+    }
+  }
+}
+
+/* export Chess object if using node or any other CommonJS compatible
+ * environment */
+if (typeof exports !== 'undefined') exports.Chess = Chess
+/* export Chess object for any RequireJS compatible environment */
+if (typeof define !== 'undefined')
+  define(function() {
+    return Chess
+  })
+
+
+</script>
+<script>
+const CHAPTERS = [
+    {
+      title: '01 Intro',
+      event: '01 Intro',
+      eco: '?',
+      pgn: '{ Repertoire schwarz 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6. Repertoire for Black, starting moves 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6. Data: 90778 Lichess games from 2026.11.01 to 2026.11.30, of which 90778 analyzed. RULES: For each move by White, the 3 most played responses; in moves 2, 3, additionally every move with at least 5%. For Black, the most played move is the main line; the repertoire move is marked beside it. A line branches as long as at least 20 games reach the position, up to move 15. The percentage in the chapter name is the share of all analyzed games that reach that chapter; chapters are sorted by this. Chapters below 2% are grouped per branch as rare deviations at the end. The main line of each chapter runs at least to move 15: first with the most played move, as long as at least 5 games reach the position, then with the best move according to Stockfish (each annotated). Transpositions refer to the chapter where the position first occurs. MISTAKES: At the end of each chapter are the most frequent mistakes by White. A mistake is a move that according to Stockfish costs at least 0.2 winning chances (scale from minus 1 to plus 1 as on Lichess; in equal positions roughly one pawn). ? mistake, ?? blunder, plus the refutation. AT LINE END: Stockfish evaluation (depth 10, from White\'s perspective): = equal, ⩲ or ⩱ slight advantage, ± or ∓ clear advantage, +- or -+ decisive advantage. Blue arrows = typical practical setup: the next 5 own moves without captures, in typical order, with which Black scored best after this position (at least 5 games). If too few games are available, a green arrow shows the best move according to Stockfish. Example game = Lichess game with the highest average Elo that reached the position. } 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4 b5 11. Bxf6 Nxf6 12. g5 Nd7 13. f5 Bxg5+ 14. Kb1 Ne5 15. Qh5 Bf6 $16 { [%cal Be8g8,Bg7g6,Bc7d8] Typical practical setup (34 games): O-O, g6, Qd8. 1-0 (42) MooNiee (2471) vs Papa_1960 (2476), Lichess 11.2026, lichess.org/game/xH7qg8Kg } *'
+    },
+    {
+      title: '02 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 (23.9% total)',
+      event: '02 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 (23.9% total)',
+      eco: '?',
+      pgn: '1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 ( 7. Qd2 Be7 8. O-O-O ( 8. f3 Qc7 9. O-O-O { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Qd2 Be7 8. O-O-O Qc7 9. f3. } ( 9. h4 $15 { [%cal Bb8d7,Bh7h6,Ba8c8,Bb5b4] Typical practical setup (18 games): Nbd7, h6, Rc8, b4. 0-1 (43) wegadikuki (2425) vs Traveleye (2446), Lichess 11.2026, lichess.org/game/lvmcOhTo } ) ( 9. Be2 $11 { [%cal Bb8d7,Bb7b5,Bh7h6,Be8g8] Typical practical setup (11 games): Nbd7, b5, h6, O-O. 0-1 (23) krTzar (2289) vs MR_megamind05 (2127), Lichess 11.2026, lichess.org/game/4LeIjCiY } ) ) ( 8. f4 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qd2. } ) 8... Qc7 9. f4 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qd2 Qc7 9. O-O-O. } ( 9. Kb1 Nbd7 10. f3 ( 10. f4 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qd2 Qc7 9. O-O-O Nbd7 10. Kb1. } ) ( 10. Bd3 $11 { [%cal Bb7b5,Bc8d7,Bc7b6,Bh7h6] Typical practical setup (5 games): b5, Bd7, Qb6, h6. 1-0 (35) Razz0614 (2175) vs birdy5205 (2172), Lichess 11.2026, lichess.org/game/SnQOlXUP } ) 10... b5 11. g4 ( 11. a3 $11 { [%cal Bc8b7,Bh7h6,Bd7b6,Be8g8,Bb5b4] Typical practical setup (11 games): Bb7, h6, Nb6, O-O, b4. 1-0 (70) AveFenix1978 (2474) vs KING_CHESS90 (2458), Lichess 11.2026, lichess.org/game/Kt1LMxtw } ) ( 11. Bxb5 $15 { [%cal Bc7b6,Ba8a6,Bh7h6,Bd7e5,Bc8b7] Typical practical setup (9 games): Qb6, Ra6, h6, Ne5, Bb7. 1-0 (58) jcpoza1971 (2391) vs KKKIIIYYY (2258), Lichess 11.2026, lichess.org/game/Cj9oWFyQ } ) 11... Bb7 12. h4 ( 12. Bg2 $15 { [%cal Ga8c8] 1-0 (35) Aguss_5ok (2231) vs igvd (2349), Lichess 11.2026, lichess.org/game/ZZCoQtU6 } ) ( 12. Be3 $14 { [%cal Gb5b4] 1-0 (42) marinoacid (2182) vs Havregampen (2037), Lichess 11.2026, lichess.org/game/KMCgPcNh } ) 12... Rc8 $16 { [%cal Bh7h6,Bd7b6,Bb5b4,Be5c4,Bd6d5] Typical practical setup (18 games): h6, Nb6, b4, Nec4, d5. 0-1 (34) Alexxxey86 (2291) vs YouBlunderAnyWay (2422), Lichess 11.2026, lichess.org/game/DnuCXQFu } ) ( 9. f3 Nbd7 10. g4 ( 10. Kb1 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Qd2 Be7 8. O-O-O Qc7 9. Kb1 Nbd7 10. f3. } ) ( 10. h4 b5 11. Bd3 $2 $15 { Mistake: Stockfish +0.53 to -0.69. Black scores 90 % after this move, 31 % after the other moves. [%cal Bc8b7,Bh7h6,Ba8b8,Bd7b6,Bd6d5] Typical practical setup (12 games): Bb7, h6, Rb8, Nb6, d5. 0-1 (39) Anas_mjl (2247) vs Kazan250284 (2364), Lichess 11.2026, lichess.org/game/DIEtcngx } ( 11. a3 $15 { [%cal Ba8c8,Bh7h6,Be8g8,Be5c4,Bf6d7] Typical practical setup (12 games): Rc8, h6, O-O, Nc4, Nfd7. 1-0 (65) supertolchok (2433) vs Garrpp (2462), Lichess 11.2026, lichess.org/game/tGlFFvIP } ) ( 11. Kb1 $11 { [%cal Bc8b7,Bb5b4,Bh7h6,Ba6a5,Bd6d5] Typical practical setup (12 games): Bb7, b4, h6, a5, d5. 1-0 (45) b8b1 (2442) vs Tokar1987 (2451), Lichess 11.2026, lichess.org/game/TTNS2RIN } ) 11... b4 { Refutation according to Stockfish } 12. Nce2 h6 ) 10... b5 11. h4 ( 11. a3 $16 { [%cal Ba8c8,Be8g8,Bh7h6,Bf6d7,Be5c4] Typical practical setup (11 games): Rc8, O-O, h6, Nfd7, Nc4. 1-0 (39) Askar2393 (2309) vs Caro-Kann-Zerstoerer (2390), Lichess 11.2026, lichess.org/game/kRPWrkJO } ) ( 11. Kb1 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Qd2 Be7 8. O-O-O Qc7 9. Kb1 Nbd7 10. f3 b5 11. g4. } ) 11... Bb7 $16 { [%cal Bh7h6,Bb5b4,Bd7c5,Bd6d5,Bc7b6] Typical practical setup (15 games): h6, b4, Nc5, d5, Qb6. 1-0 (32) Naser004 (2279) vs behxhetshala (2290), Lichess 11.2026, lichess.org/game/Xy2frmXy } ) ) ( 7. Bc4 Be7 8. O-O ( 8. Qd2 Qc7 9. Bb3 ( 9. Bd3 $15 { [%cal Gb8d7] 1-0 (37) vukdragon (2031) vs mbrady428 (2115), Lichess 11.2026, lichess.org/game/2U05Dpw6 } ) 9... Nc6 10. O-O-O ( 10. f3 $11 { [%cal Be8g8,Bc8d7,Bc7c5,Bc6e5,Bh7h6] Typical practical setup (8 games): O-O, Bd7, Qc5, Ne5, h6. 1-0 (22) fatima1364 (2358) vs Tibko86 (2375), Lichess 11.2026, lichess.org/game/PkPXLZkw } ) ( 10. Nxc6 $16 { [%cal Gb7c6] 1-0 (22) Aboyousef1973 (1976) vs DunkChunger (1988), Lichess 11.2026, lichess.org/game/FkHyKkTh } ) 10... Na5 $11 { [%cal Bb7b5,Ba8c8] Typical practical setup (5 games): b5, Rc8. 0-1 (16) Juanbonardi (2208) vs Chancho-o-o (2249), Lichess 11.2026, lichess.org/game/3sKDmQzE } ) ( 8. Bb3 O-O 9. O-O ( 9. Qd2 Nbd7 $11 { [%cal Bd8c7,Bd7c5,Bh7h6,Bc8b7] Typical practical setup (9 games): Qc7, Nc5, h6, Bb7. 0-1 (37) knife_fork (2283) vs flamingcoriander (2293), Lichess 11.2026, lichess.org/game/bIGMrd9y } ) ( 9. Qf3 Qc7 $11 { [%cal Bb8c6,Bb7b5,Bd7e5,Ba8c8] Typical practical setup (8 games): Nc6, b5, Ne5, Rac8. 1-0 (19) maquina74 (2237) vs Pozejdon (2228), Lichess 11.2026, lichess.org/game/nigfdpxo } ) 9... b5 10. a3 ( 10. Re1 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Bc4 Be7 8. O-O O-O 9. Re1 b5 10. Bb3. } ) ( 10. Qf3 $15 { [%cal Bc8b7,Bd8c7,Bb8c6,Bb5b4,Bd7e5] Typical practical setup (10 games): Bb7, Qc7, Nc6, b4, Ne5. 0-1 (19) tompalov1980 (2391) vs badatthegame (2451), Lichess 11.2026, lichess.org/game/Z89qp4TF } ) 10... Bb7 11. Re1 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Bc4 Be7 8. O-O O-O 9. Re1 b5 10. Bb3 Bb7 11. a3. } ( 11. Qe2 $15 { [%cal Bb8c6,Bd7c5,Bd8c7,Bh7h6,Ba8c8] Typical practical setup (11 games): Nc6, Nc5, Qc7, h6, Rc8. 1-0 (43) tibu69 (2264) vs Akincibeyi1453 (2237), Lichess 11.2026, lichess.org/game/56weOzAg } ) ( 11. f3 $11 { [%cal Gb8c6] 0-1 (38) Dumbledore_F (1960) vs Kipchoge71 (2061), Lichess 11.2026, lichess.org/game/aeoeYaJe } ) ) 8... O-O 9. f4 ( 9. Re1 b5 10. Bb3 ( 10. Bd3 $15 { [%cal Bh7h6,Bd8c7,Ba8c8,Bf8e8,Bd7e5] Typical practical setup (14 games): h6, Qc7, Rac8, Re8, Ne5. 0-1 (35) milaim1984 (2243) vs OsoKuka (2215), Lichess 11.2026, lichess.org/game/QLqjKhJr } ) 10... Bb7 11. a3 $15 { [%cal Bb8c6,Bd7c5,Ba8c8,Bd8c7] Typical practical setup (18 games): Nc6, Nc5, Rc8, Qc7. 0-1 (67) b8b1 (2409) vs DeeplyEpicI (2464), Lichess 11.2026, lichess.org/game/cW5EaS4q } ( 11. f3 $15 { [%cal Bb8c6,Bd8b6,Ba8c8,Bd6d5,Bh7h6] Typical practical setup (7 games): Nc6, Qb6, Rac8, d5, h6. 1-0 (21) mithun2982 (2231) vs red_panda_67 (2223), Lichess 11.2026, lichess.org/game/NlgRnPCA } ) ( 11. Qf3 $17 { [%cal Bd8b6,Bb5b4,Bd7e5,Ba8c8] Typical practical setup (6 games): Qb6, b4, Ne5, Rc8. 0-1 (28) nikitared7 (2261) vs paaulinka (2240), Lichess 11.2026, lichess.org/game/qGQBVpMJ } ) ) ( 9. Kh1 b5 10. Bd3 $15 { [%cal Bc8b7,Bb5b4,Be6e5,Bd7c5,Bf8d8] Typical practical setup (15 games): Bb7, b4, e5, Nc5, Rd8. 1-0 (67) yuug (2328) vs Asserbo (2237), Lichess 11.2026, lichess.org/game/ZvmDYsA0 } ( 10. Bb3 $17 { [%cal Bb5b4,Bc8b7,Bb8c6,Bf8e8,Be6e5] Typical practical setup (15 games): b4, Bb7, Nc6, Rfe8, e5. 0-1 (33) hasn-abuali (2226) vs Pheonix1408 (2378), Lichess 11.2026, lichess.org/game/P8AlLupt } ) ) 9... Qc7 10. Bb3 ( 10. Bd3 $19 { [%cal Bb7b5,Bh7h6,Ba8b8] Typical practical setup (6 games): b5, h6, Rb8. 0-1 (17) noel0024 (1958) vs TheHunter77 (2001), Lichess 11.2026, lichess.org/game/bZA7wScd } ) ( 10. Bh4 $19 { [%cal Gc7c4] 1-0 (41) Aliyevags (1906) vs Fauscacchi (1902), Lichess 11.2026, lichess.org/game/oUoGOqwi } ) 10... Nc6 $11 { [%cal Bc6a5,Be6e5,Bc8b7,Bd6d5,Bh7h6] Typical practical setup (18 games): Na5, e5, Bb7, d5, h6. 0-1 (27) SimpleChess1337 (2098) vs valerium1968 (2142), Lichess 11.2026, lichess.org/game/UbCFV1hQ } ) 7... Be7 8. Qf3 ( 8. Qd2 Qc7 9. O-O-O ( 9. Be2 $11 { [%cal Bc8d7,Bb8c6,Bb7b5,Bh7h6,Be8g8] Typical practical setup (19 games): Bd7, Nc6, b5, h6, O-O. 0-1 (53) Falke007 (2312) vs NT2025ikVIP (2237), Lichess 11.2026, lichess.org/game/7aFpxDMk } ) ( 9. Bd3 $15 { [%cal Bb8d7,Be8g8,Bh7h6,Bc8b7,Be6e5] Typical practical setup (14 games): Nbd7, O-O, h6, Bb7, e5. 0-1 (34) jigoro (2150) vs zinexin (2177), Lichess 11.2026, lichess.org/game/zEYlOGSi } ) 9... Nbd7 10. Be2 ( 10. Kb1 b5 11. Bd3 ( 11. Bxb5 $15 { [%cal Bc7b6,Bc8a6,Be8g8] Typical practical setup (5 games): Qb6, Ba6, O-O. 1/2-1/2 (60) Aktauchess4 (2382) vs Stegobert_Duck (2330), Lichess 11.2026, lichess.org/game/xTB0hsMP } ) ( 11. h3 $19 { [%cal Gb5b4] 0-1 (29) ShahxaibKhan (2187) vs arena2006 (2231), Lichess 11.2026, lichess.org/game/COSHJZKq } ) 11... Bb7 $11 { [%cal Ba8c8,Bd7c5,Bb5b4,Bh7h6,Be8g8] Typical practical setup (13 games): Rc8, Nc5, b4, h6, O-O. 1-0 (29) Gran-Tormenta (2301) vs shosei-jutsu (2377), Lichess 11.2026, lichess.org/game/NuvgRzxk } ) ( 10. g4 b5 $14 { [%cal Bb5b4,Bd7c5,Ba8c8,Be8g8] Typical practical setup (11 games): b4, Nc5, Rc8, O-O. 0-1 (21) gamemag07 (2456) vs amirreza02 (2495), Lichess 11.2026, lichess.org/game/GtheYWst } ) 10... b5 11. Bf3 $15 { [%cal Bc8b7,Be8g8,Bb5b4,Bh7h6,Be6e5] Typical practical setup (18 games): Bb7, O-O, b4, h6, e5. 1-0 (49) knighthunter555 (2422) vs Varric_Tethras (2475), Lichess 11.2026, lichess.org/game/7YPDLSaK } ( 11. a3 $15 { [%cal Bc8b7,Be8g8,Bd7b6] Typical practical setup (8 games): Bb7, O-O, Nb6. 0-1 (29) serg-1969 (2175) vs PENICILINA73 (2193), Lichess 11.2026, lichess.org/game/XDOqeM70 } ) ( 11. Bxb5 $17 { [%cal Ga6b5] 1-0 (37) dimagnatyuk (2065) vs junioringunza (2084), Lichess 11.2026, lichess.org/game/8eoJgDvq } ) ) ( 8. Qe2 Qc7 9. O-O-O ( 9. e5 $11 { [%cal Gd6e5] 1-0 (58) Quantum_Knight_18 (2210) vs One_Capi (2142), Lichess 11.2026, lichess.org/game/9Rt7Qeci } ) ( 9. g3 $11 { [%cal Gh7h6] 1-0 (19) Bhutanthebest (1948) vs terafliu (1975), Lichess 11.2026, lichess.org/game/IOFSgvMQ } ) 9... Nbd7 10. g4 ( 10. g3 $14 { [%cal Bb7b5,Be8g8,Ba8b8,Bf6d5,Bg7g6] Typical practical setup (9 games): b5, O-O, Rb8, Nd5, g6. 0-1 (27) Washed_Patzer (2402) vs halfnight (2342), Lichess 11.2026, lichess.org/game/crORXuq4 } ) ( 10. f5 $15 { [%cal Be6e5,Be8g8,Bb7b5,Bc8d7] Typical practical setup (7 games): e5, O-O, b5, Bd7. 1-0 (49) EmirGamis (2337) vs petry70 (2373), Lichess 11.2026, lichess.org/game/mP8DsF1z } ) 10... b5 11. Bg2 ( 11. a3 Bb7 12. Bg2 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qe2 Qc7 9. O-O-O Nbd7 10. g4 b5 11. Bg2 Bb7 12. a3. } ( 12. h4 $11 { [%cal Bh7h6,Be6e5,Bc8b8,Bc7b6] Typical practical setup (6 games): h6, e5, Kb8, Qb6. 1-0 (22) MarkusMaischberger (2498) vs D4lt_kibitzer (2363), Lichess 11.2026, lichess.org/game/FsQ4HnHH } ) ( 12. Bh4 $15 { [%cal Gd7c5] 0-1 (29) MooNiee (2454) vs Son_Goku7 (2477), Lichess 11.2026, lichess.org/game/ya7YvjZB } ) ) ( 11. Bxf6 $17 { [%cal Bc8b7,Be6e5,Bb5b4,Bd7b6] Typical practical setup (11 games): Bb7, e5, b4, Nb6. 1-0 (17) ArnieChipmunk (2371) vs ELMATAKING (2336), Lichess 11.2026, lichess.org/game/vy3oOPsG } ) 11... Bb7 12. e5 ( 12. Rhe1 $11 { [%cal Bb5b4,Be6e5,Be8g8,Ba8c8,Bd7c5] Typical practical setup (13 games): b4, e5, O-O, Rac8, Nc5. 1-0 (64) Capakhine123 (2362) vs FedirBohatyrchuk1892 (2465), Lichess 11.2026, lichess.org/game/B9P7zPwv } ) ( 12. a3 Rc8 13. Rhe1 $11 { [%cal Be8g8,Bd7c5,Bd6d5,Bb6c4] Typical practical setup (6 games): O-O, Nc5, d5, Nc4. 0-1 (18) el-mismisimo (2293) vs chessplayer04040404 (2276), Lichess 11.2026, lichess.org/game/uXEc2KsG } ( 13. Kb1 $11 { [%cal Bh7h6,Bc7c4,Bf6d7,Bb5b4] Typical practical setup (7 games): h6, Qc4, Nd7, b4. 1/2-1/2 (39) Baldriano (2313) vs Karpazov (2455), Lichess 11.2026, lichess.org/game/sHuoDh6O } ) ( 13. h4 $11 { [%cal Bh7h6,Ba5b6] Typical practical setup (6 games): h6, Qb6. 1-0 (43) Zobbie (2435) vs Knigtskyrise (2463), Lichess 11.2026, lichess.org/game/DisIABKD } ) ) 12... dxe5 $14 { [%cal Bf6d5,Be8f8,Ba8c8,Bb7c7] Typical practical setup (18 games): Nd5, Kf8, Rc8, Qc7. 1-0 (21) sewin16 (2449) vs Kolobyxov_Daniil52 (2410), Lichess 11.2026, lichess.org/game/SzHiVYE5 } ) 8... Qc7 9. O-O-O ( 9. Bd3 Nbd7 10. O-O-O { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. Bd3. } ( 10. O-O $19 { [%cal Be8g8,Bh7h6,Bc8b7,Bc7c5,Bf6d5] Typical practical setup (7 games): O-O, h6, Bb7, Qc5, Nd5. 1-0 (26) Tadeusz-Kurzyk (2302) vs rthanson (2284), Lichess 11.2026, lichess.org/game/jqS5f9Er } ) ( 10. Nb3 $15 { [%cal Gb7b5] 1/2-1/2 (52) cheeesey_chess (2231) vs Winterscale (2403), Lichess 11.2026, lichess.org/game/1ZMiwaik } ) ) ( 9. g4 Nbd7 10. O-O-O { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4. } ( 10. Bxf6 $14 { [%cal Bf6d7,Be8g8,Bc8b7,Be6e5,Bb5b4] Typical practical setup (8 games): Nd7, O-O, Bb7, e5, b4. 0-1 (24) salsa_cantik (2083) vs doctortenmaa (2147), Lichess 11.2026, lichess.org/game/V4jj6mpn } ) ( 10. Bg2 $11 { [%cal Ga8b8] 1-0 (47) friedrichmartin (2079) vs gabordeaux (2021), Lichess 11.2026, lichess.org/game/H52RD4lD } ) ) 9... Nbd7 10. g4 ( 10. Bd3 b5 11. Rhe1 ( 11. g4 Bb7 12. Bxf6 $17 { [%cal Bb5b4,Bd7e5,Be8g8,Ba8c8] Typical practical setup (17 games): b4, Ne5, O-O, Rc8. 0-1 (36) Levitating24 (2399) vs owkwk (2437), Lichess 11.2026, lichess.org/game/cY618gHP } ( 12. h4 Rc8 $14 { [%cal Bb5b4,Bf6d7,Bc7b6,Bh7h6] Typical practical setup (8 games): b4, Nd7, Qb6, h6. 0-1 (42) matranc72 (2299) vs rthanson (2296), Lichess 11.2026, lichess.org/game/KOgD4xRZ } ) ( 12. Rhe1 b4 $15 { [%cal Ba8c8,Bh7h6,Be7d8,Bc7a5,Bd7e5] Typical practical setup (8 games): Rc8, h6, Kd8, Qa5, Ne5. 1-0 (21) fmgbera (2241) vs Loozman80 (2177), Lichess 11.2026, lichess.org/game/AT85UZ0w } ) ) ( 11. a3 Bb7 12. Rhe1 ( 12. g4 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4 b5 11. a3 Bb7 12. Bd3. } ) ( 12. Kb1 $15 { [%cal Bh7h6,Ba8c8,Bd7b6,Be8g8,Be6e5] Typical practical setup (15 games): h6, Rc8, Nb6, O-O, e5. 1-0 (42) Trashopening (2274) vs chafiche (2257), Lichess 11.2026, lichess.org/game/Amhh90g9 } ) 12... Rc8 $14 { [%cal Bh7h6,Be8g8,Bd7c5,Bf6d5] Typical practical setup (18 games): h6, O-O, Nc5, Nd5. 1-0 (29) lasalsa (2381) vs Davidcj2310 (2336), Lichess 11.2026, lichess.org/game/G5UKKNhf } ) 11... Bb7 12. Qg3 ( 12. Nd5 exd5 13. Nf5 ( 13. exd5 Bxd5 $16 { [%cal Bh8e8,Be7f8,Bd7c5,Bd6d5,Bg7g6] Typical practical setup (11 games): Rhe8, Kf8, Nc5, d5, g6. 0-1 (49) Lazy_Strategist (2350) vs thickgreenphlegm (2452), Lichess 11.2026, lichess.org/game/ecyViV4d } ) ( 13. e5 $19 { [%cal Gd6e5] 1-0 (47) Alf-izy (2131) vs isupov-sergey (2042), Lichess 11.2026, lichess.org/game/zXpM90ZV } ) 13... dxe4 14. Bxe4 Bxe4 $18 { [%cal Be8g8,Bc7c4,Bd7c5] Typical practical setup (17 games): O-O, Qc4, Nc5. 1-0 (18) Lazy-Ninja (2365) vs tnkhanh (2275), Lichess 11.2026, lichess.org/game/aNlcbFtY } ) ( 12. Qh3 Nc5 $14 { [%cal Bf6d5,Bb5b4,Ba8c8,Bh7h6,Be8g8] Typical practical setup (20 games): Nd5, b4, Rc8, h6, O-O. 1-0 (31) Quelvacho (2386) vs SchroedingersQueen (2371), Lichess 11.2026, lichess.org/game/M4g9bJJf } ) 12... b4 13. Nd5 ( 13. e5 $19 { [%cal Gd6e5] 1-0 (64) Ngandung (2298) vs MrSorcerer (2262), Lichess 11.2026, lichess.org/game/h3ZaoNbY } ) ( 13. Nb1 $17 { [%cal Gh7h6] 0-1 (54) Malek-kusaka2000 (2178) vs Cheval_blanc123 (2292), Lichess 11.2026, lichess.org/game/PWb6FmPD } ) 13... exd5 14. exd5 ( 14. e5 $2 $11 { Mistake: Stockfish +0.62 to -0.74. Black scores 23 % after this move, 33 % after the other moves. [%cal Bf6e4,Bg7g6,Be8f8,Bc7f4,Bf7g8] Typical practical setup (15 games): Ne4, g6, Kf8, Qf4+, Kg8. 1/2-1/2 (25) Musashi_PL (2413) vs Pandapo (2323), Lichess 11.2026, lichess.org/game/ojCOKeIj } 14... dxe5 { Refutation according to Stockfish } 15. fxe5 Ne4 ) ( 14. Nf5 $19 { [%cal Gd5e4] 1-0 (28) MasterfulAura (2329) vs Chaos_Storm (2411), Lichess 11.2026, lichess.org/game/3w91mdw8 } ) 14... Kd8 15. Nc6+ $17 { [%cal Bd7c5,Bh8g8,Ba8a7] Typical practical setup (13 games): Nc5, Rhg8, Ra7. 0-1 (31) cancoyote (2489) vs eltigremzllo (2418), Lichess 11.2026, lichess.org/game/jJ6rrbcR } ( 15. Nf5 $19 { [%cal Be7f8,Bc7c5,Bd8c8] Typical practical setup (5 games): Bf8, Qc5, Kc8. 1-0 (28) MasterfulAura (2329) vs Chaos_Storm (2411), Lichess 11.2026, lichess.org/game/3w91mdw8 } ) ( 15. Bh4 $19 { [%cal Gg7g6] 1-0 (49) akhairat (2258) vs Go_Marc (2275), Lichess 11.2026, lichess.org/game/CIxlr38R } ) ) ( 10. Kb1 b5 11. Bd3 ( 11. g4 Bb7 $16 { [%cal Bf6d7,Ba8c8,Be6e5,Be8g8,Bg7g6] Typical practical setup (19 games): Nd7, Rc8, e5, O-O, g6. 0-1 (41) Gran-Tormenta (2341) vs behxhetshala (2361), Lichess 11.2026, lichess.org/game/p0WnVj8E } ) ( 11. a3 $15 { [%cal Bh7h6,Ba8c8,Bd7c5,Bc7b6,Be8g8] Typical practical setup (15 games): h6, Rc8, Nc5, Qb6, O-O. 1-0 (38) ap_chess26 (2320) vs behxhetshala (2359), Lichess 11.2026, lichess.org/game/lhunpUTd } ) 11... Bb7 12. Rhe1 ( 12. g4 Nc5 $11 { [%cal Ba8c8,Bh7h6,Bf6e7,Bd6d5,Be6e5] Typical practical setup (10 games): Rc8, h6, Be7, d5, e5. 1-0 (18) Trashopening (2265) vs lessgoou (2218), Lichess 11.2026, lichess.org/game/1q5qhpvm } ) ( 12. Qg3 $15 { [%cal Gb5b4] 1-0 (30) NASAMuazDrunkenstein (2134) vs Osechess (2096), Lichess 11.2026, lichess.org/game/lndkypKB } ) 12... O-O $16 { [%cal Bd7c5,Bb5b4,Be6e5,Ba8c8] Typical practical setup (18 games): Nc5, b4, e5, Rac8. 0-1 (49) armine (2311) vs KQPbICTb (2320), Lichess 11.2026, lichess.org/game/Z8weA4v7 } ) 10... b5 11. Bxf6 ( 11. a3 Bb7 12. Bxf6 ( 12. Bd3 Rc8 $11 { [%cal Bh7h6,Bd7b6,Bd6d5,Bf6e7] Typical practical setup (13 games): h6, Nb6, d5, Be7. 1-0 (55) TitioGringo (2300) vs EduardoEvaristo (2261), Lichess 11.2026, lichess.org/game/LbnPCn39 } ) ( 12. Bg2 $15 { [%cal Bh7h6,Bd7c5,Ba8c8,Be6e5,Be8g8] Typical practical setup (17 games): h6, Nc5, Rac8, e5, O-O. 0-1 (51) Ceburashka (2444) vs KonigFarid_III (2476), Lichess 11.2026, lichess.org/game/asrVIFHh } ) 12... Nxf6 13. g5 Nd7 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4 b5 11. Bxf6 Nxf6 12. g5 Nd7 13. a3 Bb7. } ) ( 11. Bg2 Bb7 12. Rhe1 $17 { [%cal Be8g8,Bb5b4,Be6e5,Bh7h6,Bd7c5] Typical practical setup (17 games): O-O, b4, e5, h6, Nc5. 1/2-1/2 (50) syad_bony77 (2401) vs alexkaspi (2495), Lichess 11.2026, lichess.org/game/5UFwziT9 } ( 12. Bxf6 $15 { [%cal Bf6e7,Bg7g6,Be8g8,Bb5b4,Ba8c8] Typical practical setup (10 games): Be7, g6, O-O, b4, Rc8. 0-1 (38) LolTheGronkle (2233) vs Gruco977 (2326), Lichess 11.2026, lichess.org/game/dXi8pZmF } ) ( 12. Qe2 $15 { [%cal Ba8c8,Bb5b4,Be8g8,Bd7c5] Typical practical setup (5 games): Rc8, b4, O-O, Nc5. 0-1 (35) TrappaBenzo (2242) vs SatiQueen (2364), Lichess 11.2026, lichess.org/game/sbHsvslH } ) ) 11... Nxf6 12. g5 ( 12. e5 $19 { [%cal Bc8b7,Bf6d5,Be8g8] Typical practical setup (7 games): Bb7, Nd5, O-O. 0-1 (17) Kasparov_the_best (2113) vs alixan17 (2269), Lichess 11.2026, lichess.org/game/UwwXfpby } ) ( 12. f5 $17 { [%cal Gb5b4] 1-0 (35) Somudrapakhi007 (2363) vs Devesh_2025 (2128), Lichess 11.2026, lichess.org/game/hNbsKynM } ) 12... Nd7 13. f5 ( 13. h4 Bb7 14. f5 $16 { [%cal Bd7e5,Be8g8,Ba8c8,Bb5b4] Typical practical setup (11 games): Ne5, O-O, Rac8, b4. 1-0 (31) bvv15 (2347) vs reza5875 (2187), Lichess 11.2026, lichess.org/game/7AKxcrv5 } ( 14. a3 Rc8 $18 { [%cal Bd7e5,Be8g8,Be7f8] Typical practical setup (15 games): Ne5, O-O, Bf8. 0-1 (32) winchess3000 (2362) vs refcem2008 (2354), Lichess 11.2026, lichess.org/game/1q00YZRN } ) ( 14. h5 $17 { [%cal Bb5b4,Bd7c5,Ba8c8,Be6e5,Bd6d5] Typical practical setup (6 games): b4, Nc5, Rc8, e5, d5. 0-1 (35) EinHellesBitte (2336) vs realcyberbird (2448), Lichess 11.2026, lichess.org/game/P8rK9TTh } ) ) ( 13. a3 Bb7 14. h4 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4 b5 11. Bxf6 Nxf6 12. g5 Nd7 13. h4 Bb7 14. a3. } ( 14. f5 $2 $17 { Mistake: Stockfish +0.80 to -0.45. Black scores 45 % after this move, 37 % after the other moves. [%cal Be6e5,Be8g8,Bd7f6] Typical practical setup (11 games): e5, O-O, Nf6. 1-0 (51) Funky14-1970 (2373) vs DiverseOpening (2421), Lichess 11.2026, lichess.org/game/t3sMCmv6 } 14... e5 { Refutation according to Stockfish } 15. Nb3 Bxg5+ ) ( 14. Bh3 $11 { [%cal Bd7c5,Ba8c8,Be8g8] Typical practical setup (5 games): Nc5, Rac8, O-O. 1-0 (23) MarcRotenberg (2105) vs gnk436 (2126), Lichess 11.2026, lichess.org/game/K0cuu6Cr } ) ) 13... Bxg5+ 14. Kb1 Ne5 15. Qh5 ( 15. Qg3 $4 $17 { Mistake: Stockfish +1.41 to -1.20. Black scores 10 % after this move, 48 % after the other moves. [%cal Bg5f6,Bc7a5,Be8e7,Bg8h8,Bg7g6] Typical practical setup (10 games): Bf6, Qa5, Ke7, Kh8, g6. 1-0 (61) Nils2005 (2368) vs IAmInYourMind (2388), Lichess 11.2026, lichess.org/game/W2ajfGuV } 15... Bf6 { Refutation according to Stockfish } 16. Rg1 O-O ) ( 15. Qh3 $15 { [%cal Bc7e7,Bg8h8,Bg5e3,Bc8b7] Typical practical setup (6 games): Qe7, Kh8, Be3, Bb7. 0-1 (27) Umbertoben (2225) vs Cobrablanca (2356), Lichess 11.2026, lichess.org/game/FP2ffbIh } ) 15... Bf6 $16 { [%cal Be8g8,Bg7g6,Bc7d8] Typical practical setup (34 games): O-O, g6, Qd8. 1-0 (42) MooNiee (2471) vs Papa_1960 (2476), Lichess 11.2026, lichess.org/game/xH7qg8Kg MOST FREQUENT MISTAKES BY WHITE IN THIS CHAPTER: 1) 14.e5? in 15 games, after 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. Bd3 b5 11. Rhe1 Bb7 12. Qg3 b4 13. Nd5 exd5. Mistake: Stockfish +0.62 to -0.74. Black scores 23 % after this move, 33 % after the other moves. 2) 14.f5? in 11 games, after 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4 b5 11. Bxf6 Nxf6 12. g5 Nd7 13. a3 Bb7. Mistake: Stockfish +0.80 to -0.45. Black scores 45 % after this move, 37 % after the other moves. 3) 15.Qg3?? in 10 games, after 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7 9. O-O-O Nbd7 10. g4 b5 11. Bxf6 Nxf6 12. g5 Nd7 13. f5 Bxg5+ 14. Kb1 Ne5. Mistake: Stockfish +1.41 to -1.20. Black scores 10 % after this move, 48 % after the other moves. 4) 11.Bd3? in 10 games, after 6. Bg5 e6 7. Qd2 Be7 8. O-O-O Qc7 9. f3 Nbd7 10. h4 b5. Mistake: Stockfish +0.53 to -0.69. Black scores 90 % after this move, 31 % after the other moves. } *'
+    },
+    {
+      title: '03 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (18.2% total)',
+      event: '03 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (18.2% total)',
+      eco: '?',
+      pgn: '1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 ( 7. Nf3 Be7 8. Bc4 ( 8. Be2 O-O 9. O-O ( 9. h3 b5 $11 { [%cal Bd8c7,Ba8c8,Bd7c5,Bd6d5,Be5e4] Typical practical setup (9 games): Qc7, Rc8, Nc5, d5, e4. 1-0 (30) Dywane2303 (2124) vs pullenrhode (2146), Lichess 11.2026, lichess.org/game/wLrtfFpR } ) ( 9. Qd2 $11 { [%cal Bc8e6,Bb7b5,Bd8c7,Bb8c6,Bd7c5] Typical practical setup (11 games): Be6, b5, Qc7, Nc6, Nc5. 0-1 (55) Rajabov1313 (2347) vs mehrdad3000 (2341), Lichess 11.2026, lichess.org/game/adTz5rEB } ) 9... Be6 10. h3 ( 10. Ng5 $11 { [%cal Be6d7,Bb8c6,Bd5d4,Bb7b5,Bh7h6] Typical practical setup (12 games): Bd7, Nc6, d4, b5, h6. 1-0 (29) michgul94 (2187) vs kraakuzag256 (2250), Lichess 11.2026, lichess.org/game/wgmU4KxI } ) ( 10. Qd2 $11 { [%cal Bb8d7,Bf6g4,Bb7b5,Bd8c7,Ba8c8] Typical practical setup (15 games): Nbd7, Ng4, b5, Qc7, Rc8. 0-1 (82) dmj05338 (2289) vs faro456 (2371), Lichess 11.2026, lichess.org/game/erkv9E1y } ) 10... Nbd7 11. Ng5 $11 { [%cal Ba8c8,Bb7b5,Bf8e8,Bd7c5] Typical practical setup (11 games): Rc8, b5, Re8, Ndc5. 0-1 (27) JovenPadawan (2255) vs Encarapuchado (2319), Lichess 11.2026, lichess.org/game/8I5fdAoo } ( 11. Qd2 $15 { [%cal Ba8c8,Bb7b5,Bd8c7,Bh7h6,Bd7b6] Typical practical setup (12 games): Rc8, b5, Qc7, h6, Nb6. 0-1 (33) lightninghunter07 (2293) vs Prowler_317 (2438), Lichess 11.2026, lichess.org/game/W8WnWFt4 } ) ( 11. a3 $11 { [%cal Bb7b5,Bh7h6,Be6c4,Bf8d8,Bd7c5] Typical practical setup (8 games): b5, h6, Bc4, Rfd8, Ndc5. 1-0 (22) Rajabov1313 (2347) vs Dremuella (2337), Lichess 11.2026, lichess.org/game/gBcutNdx } ) ) ( 8. h3 Be6 9. Bd3 ( 9. Ng5 $11 { [%cal Be8g8,Bh7h6,Bd7e6,Bb7b5,Bb8c6] Typical practical setup (13 games): O-O, h6, Be6, b5, Nc6. 0-1 (34) Okasha82 (2283) vs brest-luninets (2191), Lichess 11.2026, lichess.org/game/MiAjmpjK } ) ( 9. Be2 Nbd7 $11 { [%cal Be8g8,Ba8c8,Bb7b5,Bd6d5,Bd7b6] Typical practical setup (13 games): O-O, Rc8, b5, d5, Nb6. 0-1 (47) atabegov (2078) vs SuchAFuriousDeath (2145), Lichess 11.2026, lichess.org/game/9NN7YRbf } ) 9... Nbd7 $11 { [%cal Bb7b5,Be8g8,Ba8c8,Bh7h6,Bd6d5] Typical practical setup (19 games): b5, O-O, Rc8, h6, d5. 0-1 (22) mahyar70 (2249) vs Mancaree (2330), Lichess 11.2026, lichess.org/game/Kd4kSS0V } ) 8... O-O 9. O-O ( 9. Qd2 b5 $18 { [%cal Bc8d7,Bb5b4,Ba6a5,Bd8c7] Typical practical setup (6 games): Bd7, b4, a5, Qc7. 1-0 (31) VT-chess-Akademy (2122) vs LegendaryFighterForM (2278), Lichess 11.2026, lichess.org/game/QVYCFiqp } ) ( 9. h3 Nbd7 $14 { [%cal Bc8b7,Bd8c7,Bd7f6,Bf7f5,Ba8b8] Typical practical setup (10 games): Bb7, Qc7, Nf6, f5, Rb8. 1-0 (34) ashlauzer (2332) vs Kapablanca-chess (2281), Lichess 11.2026, lichess.org/game/AIL80cu9 } ) 9... Be6 10. Bxe6 ( 10. Bb3 Nc6 $11 { [%cal Bh7h6,Ba8c8,Bc6a5,Bf6e7,Bd8c7] Typical practical setup (13 games): h6, Rac8, Na5, Be7, Qc7. 1-0 (78) SaharVarese (2458) vs valodia2020 (2487), Lichess 11.2026, lichess.org/game/2T6tiXZI } ) ( 10. Bd5 $11 { [%cal Gd8c7] 1-0 (25) Koala-ABC (2190) vs tanpopo_369 (2237), Lichess 11.2026, lichess.org/game/b9yJnihk } ) 10... fxe6 11. Na4 ( 11. Ng5 $15 { [%cal Bd8d7,Bb8c6,Bh7h6,Bf6g4] Typical practical setup (8 games): Qd7, Nc6, h6, Ng4. 1-0 (12) Anuar_3 (2244) vs ChuckNorris52 (2341), Lichess 11.2026, lichess.org/game/Yg39Defd } ) ( 11. Qd2 $15 { [%cal Gh7h6] 0-1 (40) InspiredByMorphy (2149) vs cz_cod (2149), Lichess 11.2026, lichess.org/game/8iYSC3ME } ) 11... Nbd7 $16 { [%cal Bd8a5,Bb7b5,Bf8e8,Bh7h6,Ba8c8] Typical practical setup (6 games): Qa5, b5, Rfe8, h6, Rac8. 1-0 (20) Avicii1995 (2489) vs JamesBourchier (2436), Lichess 11.2026, lichess.org/game/Z5FtSha2 } ) ( 7. Nf5 Bxf5 8. exf5 d5 9. Bg5 ( 9. Na4 $19 { [%cal Gd5d4] 1/2-1/2 (68) jenggo_168 (2034) vs hyw_565889 (2034), Lichess 11.2026, lichess.org/game/JBwF7GWn } ) ( 9. Bd2 $19 { [%cal Gd5d4] 1-0 (45) jet_f_35 (1801) vs AlexandrM1 (1956), Lichess 11.2026, lichess.org/game/Q0pjeDym } ) 9... d4 10. Ne4 ( 10. Bxf6 $2 $11 { Mistake: Stockfish +0.04 to -1.51. Black scores 9 % after this move, 45 % after the other moves. [%cal Bf6d8,Bb8c6,Bf8d6,Be8g8] Typical practical setup (11 games): Qd8, Nc6, Bd6, O-O. 1-0 (12) Jorgeivan10 (2088) vs NajdorfPlayer1 (2252), Lichess 11.2026, lichess.org/game/Dyrj2UsT } 10... Qxf6 { Refutation according to Stockfish } 11. Nb1 Qxf5 ) ( 10. Ne2 $17 { [%cal Gd8a5] 1-0 (26) Dajith (2008) vs LionelCarter (1970), Lichess 11.2026, lichess.org/game/rWaWB9sr } ) 10... Be7 11. Bxf6 $14 { [%cal Bb8c6,Be8g8,Bb7b5,Bf6e7,Ba8c8] Typical practical setup (16 games): Nc6, O-O, b5, Be7, Rac8. 1-0 (46) LaertMargaryan74 (2248) vs Genlikho (2328), Lichess 11.2026, lichess.org/game/iF9I3mA9 } ( 11. Nxf6+ $11 { [%cal Bb8c6,Bf8e8,Ba8c8,Bg7g6,Bb7b5] Typical practical setup (9 games): Nc6, Rfe8, Rac8, g6, b5. 1-0 (30) Iljushina_Olga (2159) vs SolonAtlantis (2191), Lichess 11.2026, lichess.org/game/kcUoPmTb } ) ( 11. Bd3 $17 { [%cal Gf6e4] 1-0 (25) dugguparsed (2119) vs EPR1962 (2119), Lichess 11.2026, lichess.org/game/pOAD6h13 } ) ) 7... Be6 8. f3 ( 8. Qd2 Be7 9. f3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2. } ( 9. O-O-O Nbd7 10. f3 ( 10. f4 exf4 $11 { [%cal Bd7e5,Be8g8,Bd8c7,Bb5b4] Typical practical setup (12 games): Ne5, O-O, Qc7, b4. 0-1 (73) adamiva5 (2418) vs Wheat007 (2423), Lichess 11.2026, lichess.org/game/0VONK51N } ) ( 10. Kb1 $11 { [%cal Bd8c7,Ba8c8,Be8g8,Bb5b4,Ba6a5] Typical practical setup (13 games): Qc7, Rc8, O-O, b4, a5. 0-1 (23) ComWealth_2016 (2405) vs SchroedingersQueen (2374), Lichess 11.2026, lichess.org/game/LHI0lQtX } ) 10... O-O { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7. } ) ( 9. Be2 Nbd7 10. O-O-O ( 10. f3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 Nbd7 10. Qd2. } ) ( 10. O-O O-O 11. Rad1 ( 11. a4 Rc8 12. a5 ( 12. f3 $17 { [%cal Bd7b6,Bd8c7,Bh7h6,Bd6d5] Typical practical setup (19 games): Nb6, Qc7, h6, d5. 1-0 (27) sabet_2014 (2228) vs kraakuzag256 (2238), Lichess 11.2026, lichess.org/game/5CZXYh4H } ) ( 12. Rfd1 $11 { [%cal Gf6g4] 0-1 (21) Ranpen (2267) vs SatiQueen (2370), Lichess 11.2026, lichess.org/game/kG36bMNw } ) 12... Qc7 $14 { [%cal Bf8d8,Bd7c5,Bh7h6,Bg8h8,Bf7f5] Typical practical setup (19 games): Rfd8, Nc5, h6, Kh8, f5. 0-1 (45) chessgaurav67 (2285) vs Stockfishiliisss (2468), Lichess 11.2026, lichess.org/game/fiL7kmhp } ) ( 11. f4 exf4 $11 { [%cal Bd7e5,Ba8c8,Bd8c7,Be6c4,Bb5b4] Typical practical setup (8 games): Ne5, Rc8, Qc7, Bc4, b4. 1-0 (25) LeoniloBatinoJr (2285) vs Katzik (2366), Lichess 11.2026, lichess.org/game/vl57EYth } ) 11... b5 12. a3 $15 { [%cal Ba8c8,Bd8c7,Bd7b6] Typical practical setup (11 games): Rc8, Qc7, Nb6. 0-1 (55) M_professor (2305) vs kraakuzag256 (2273), Lichess 11.2026, lichess.org/game/8r7kxpQe } ( 12. f3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 Nbd7 10. Qd2 b5 11. O-O O-O 12. Rad1. } ) ( 12. f4 $15 { [%cal Ga8c8] 0-1 (51) Cortexnova (1925) vs Varuna2014 (2213), Lichess 11.2026, lichess.org/game/9bIbdVLy } ) ) 10... b5 11. f3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 Nbd7 10. Qd2 b5 11. O-O-O. } ( 11. a3 $15 { [%cal Be8g8,Bd8c7,Ba8c8,Bd7b6,Bf6h5] Typical practical setup (5 games): O-O, Qc7, Rc8, Nb6, Nh5. 0-1 (40) mastercoxo (1976) vs peraltajake513 (2112), Lichess 11.2026, lichess.org/game/ce8fXMk6 } ) ( 11. f4 $11 { [%cal Ga8c8] 0-1 (56) ridik1 (2185) vs er_pollo_incallito (2200), Lichess 11.2026, lichess.org/game/PlRsHmTd } ) ) ) ( 8. Be2 Be7 9. O-O ( 9. Nd5 Nxd5 10. exd5 Bf5 11. c4 ( 11. Qd2 Nd7 $11 { [%cal Ba8c8,Bd8c7,Be8g8,Bb7b6,Bf7f5] Typical practical setup (17 games): Rc8, Qc7, O-O, b6, f5. 1-0 (49) vladimirkozlov2009 (2377) vs aleksej1 (2362), Lichess 11.2026, lichess.org/game/SfMwwE12 } ) ( 11. O-O $11 { [%cal Be8g8,Bf5g6,Ba8c8,Bd7c5,Be7f6] Typical practical setup (19 games): O-O, Bg6, Rc8, Nc5, Bf6. 1/2-1/2 (58) zcpylq (2465) vs Admiral_Feeda (2442), Lichess 11.2026, lichess.org/game/TJ3TpBxM } ) 11... Nd7 12. O-O ( 12. Qd2 $11 { [%cal Bb7b6,Ba5a4,Be8g8,Bf5g6,Be7f6] Typical practical setup (8 games): b6, a4, O-O, Bg6, Bf6. 0-1 (34) Samy1975 (2365) vs Stockfishiliisss (2447), Lichess 11.2026, lichess.org/game/bPKujG5j } ) ( 12. g4 $17 { [%cal Gf5g6] 0-1 (31) julantkal (2080) vs Kins2308 (2054), Lichess 11.2026, lichess.org/game/xHZ0QdXO } ) 12... O-O 13. Rc1 $11 { [%cal Ba8c8,Bb7b6,Ba6a5,Bf7f5] Typical practical setup (11 games): Rc8, b6, a5, f5. 1-0 (28) raulmaf (2297) vs PawnBreaking (2314), Lichess 11.2026, lichess.org/game/nnCFGcLH } ( 13. Nd2 $15 { [%cal Ba6a5,Bf7f5,Be7f6,Bf8e8,Bd8b6] Typical practical setup (9 games): a5, f5, Bf6, Re8, Qb6+. 1-0 (54) VictorMx23 (2408) vs PawnBreaking (2345), Lichess 11.2026, lichess.org/game/o1X7Eaf3 } ) ( 13. Qd2 $11 { [%cal Ba6a5,Ba8c8,Bf7f5,Bd8d7,Be7f6] Typical practical setup (8 games): a5, Rc8, f5, Qd7, Bf6. 1-0 (35) Samy1975 (2334) vs herbstfest (2366), Lichess 11.2026, lichess.org/game/z33qSNBG } ) ) ( 9. Qd2 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. Qd2 Be7 9. Be2. } ) 9... O-O 10. f4 ( 10. f3 Nbd7 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 Nbd7 10. O-O O-O. } ) ( 10. Qd2 Nbd7 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. Qd2 Be7 9. Be2 Nbd7 10. O-O O-O. } ) 10... exf4 11. Bxf4 ( 11. Rxf4 Nc6 12. Nd5 $11 { [%cal Bc6e5,Bb7b5,Bf6d7,Ba8c8,Bf8e8] Typical practical setup (12 games): Ne5, b5, Nfd7, Rac8, Rfe8. 1-0 (34) matchstriker (2375) vs Blind12345 (2412), Lichess 11.2026, lichess.org/game/8kCQa42G } ( 12. Nd4 $11 { [%cal Bf6d7,Bc6e5,Be7g5,Ba8c8,Bg7g6] Typical practical setup (7 games): Nd7, Ne5, Bg5, Rc8, g6. 1-0 (28) ManuelErmachenko (2494) vs Marat1310 (2471), Lichess 11.2026, lichess.org/game/QJ2rPx7R } ) ( 12. Kh1 $15 { [%cal Gd6d5] 1/2-1/2 (57) Amraa01 (2301) vs Anandsen (2468), Lichess 11.2026, lichess.org/game/OFYffuwn } ) ) 11... Nc6 12. Kh1 ( 12. Bf3 $11 { [%cal Bc6e5,Ba8c8,Bd8c7,Bb7b5,Bf8e8] Typical practical setup (17 games): Ne5, Rc8, Qc7, b5, Rfe8. 0-1 (62) GaryBAr41 (2350) vs justorelivethestart (2273), Lichess 11.2026, lichess.org/game/mbX4QYCD } ) ( 12. Qd2 $11 { [%cal Bc6e5,Bd8c7,Ba8c8,Bb7b5] Typical practical setup (17 games): Ne5, Qc7, Rac8, b5. 1-0 (43) nemogcster (2299) vs hword (2409), Lichess 11.2026, lichess.org/game/P4fLmsJf } ) ( 12. Nd5 $2 { Mistake: Stockfish +0.28 to -0.95. Black scores 27 % after this move, 48 % after the other moves. } 12... Nxe4 { Refutation according to Stockfish } 13. Be3 Bxd5 ) 12... Ne5 13. Nd4 $11 { [%cal Ba8c8,Bb7b5,Bd8b6,Be5c4] Typical practical setup (19 games): Rc8, b5, Qb6, Nc4. 1-0 (45) ghost_of_bobby (2432) vs SurrealismeX (2290), Lichess 11.2026, lichess.org/game/lEEvjOrb } ( 13. Qe1 $11 { [%cal Bd8c7,Bb7b5,Ba8c8,Be5c4,Bf8e8] Typical practical setup (8 games): Qc7, b5, Rac8, Nc4, Rfe8. 1-0 (26) Positional_champion (2353) vs DefiantChair (2437), Lichess 11.2026, lichess.org/game/RZR3xQAW } ) ( 13. Qd2 $11 { [%cal Ba8c8,Bd8c7,Bb7b5,Be6g4] Typical practical setup (5 games): Rc8, Qc7, b5, Bg4. 0-1 (51) Tauriel21 (2341) vs sozabig2345 (2188), Lichess 11.2026, lichess.org/game/Q2yg8mPf } ) ) 8... Be7 9. Qd2 ( 9. Be2 Nbd7 10. Qd2 ( 10. O-O O-O 11. Qd2 ( 11. Nd5 Bxd5 12. exd5 b5 13. a4 $15 { [%cal Bd7b6,Bb5b4,Bd5f4,Bc7b7,Bf8c8] Typical practical setup (12 games): Nb6, b4, Nf4, Qb7, Rfc8. 0-1 (18) ManHastam2700 (2406) vs chessrulersss (2089), Lichess 11.2026, lichess.org/game/TOH4gMSw } ( 13. Qd2 $15 { [%cal Bd7b6,Ba6a5,Ba8c8,Bd8c7] Typical practical setup (17 games): Nb6, a5, Rc8, Qc7. 0-1 (35) C8-Cristian12 (2167) vs valiko1985 (2233), Lichess 11.2026, lichess.org/game/jBU9yaok } ) ( 13. c4 $11 { [%cal Gb5c4] 0-1 (52) kudetisriaee18112020 (2153) vs wanglaoji321 (2153), Lichess 11.2026, lichess.org/game/DT0g9pql } ) ) ( 11. Qe1 $15 { [%cal Ba8c8,Bb7b5,Bd8c7,Bb6c4,Bd6d5] Typical practical setup (19 games): Rc8, b5, Qc7, Nc4, d5. 0-1 (42) MrMasabo (2352) vs calixtenes (2402), Lichess 11.2026, lichess.org/game/ASveEsDu } ) 11... b5 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 Nbd7 10. Qd2 b5 11. O-O O-O. } ) ( 10. Nd5 Bxd5 $11 { [%cal Bb7b5,Bd7b6,Ba8c8,Be8g8,Bd8c7] Typical practical setup (12 games): b5, Nb6, Rc8, O-O, Qc7. 0-1 (18) Samy1975 (2356) vs zorilla (2489), Lichess 11.2026, lichess.org/game/dK5nUBaP } ) 10... b5 11. O-O-O ( 11. O-O O-O 12. Rad1 ( 12. Rfd1 $15 { [%cal Ba8c8,Bb5b4,Bf8d8,Bd6d5,Ba6a5] Typical practical setup (16 games): Rac8, b4, Rfd8, d5, a5. 1-0 (42) iykeboss (2299) vs octoberchess64 (2230), Lichess 11.2026, lichess.org/game/2V9wzFBP } ) ( 12. a3 Nb6 $15 { [%cal Bb6c4,Bd8c7,Ba8c8,Bd6d5] Typical practical setup (11 games): Nc4, Qc7, Rc8, d5. 0-1 (27) TacticalPlayer3000 (2295) vs Da_Rubens (2381), Lichess 11.2026, lichess.org/game/0BHJ4HHl } ) 12... Qc7 13. Kh1 $17 { [%cal Ba8c8,Bb5b4,Bf8d8,Bd6d5,Ba6a5] Typical practical setup (6 games): Rac8, b4, Rfd8, d5, a5. 0-1 (88) HanAd7483 (2393) vs tardepiaste (2458), Lichess 11.2026, lichess.org/game/y0UDgURd } ( 13. a3 $17 { [%cal Bd7b6,Ba8b8,Bf8d8,Bd6d5] Typical practical setup (7 games): Nb6, Rab8, Rfd8, d5. 0-1 (70) fauneto (2115) vs TheMayorOfNYC (2219), Lichess 11.2026, lichess.org/game/g7qF6SEM } ) ( 13. Nd5 $19 { [%cal Ge6d5] 1-0 (31) phanpy (2347) vs Spark_Legacy25 (2375), Lichess 11.2026, lichess.org/game/BIyjMCHA } ) ) ( 11. g4 Nb6 $11 { [%cal Bf6d7,Ba8c8,Bb6c4,Bb5b4,Bd8c7] Typical practical setup (9 games): Nfd7, Rc8, Nc4, b4, Qc7. 1-0 (43) CCABluebox (2205) vs Enakentiy (2217), Lichess 11.2026, lichess.org/game/Nt4DQL3W } ) 11... O-O 12. g4 ( 12. Kb1 b4 $11 { [%cal Bd7b6,Bd8c7,Be6f5,Ba5a4] Typical practical setup (18 games): Nb6, Qc7, Bf5, a4. 0-1 (40) AdrianoNunesFX (2273) vs Flynt1976 (2361), Lichess 11.2026, lichess.org/game/ugaPTZJc } ) ( 12. Nd5 $11 { [%cal Bd7b6,Ba6a5,Bf8c8,Bd8c7,Ba8b8] Typical practical setup (14 games): Nb6, a5, Rfc8, Qc7, Rb8. 0-1 (28) Master-Sergeant (2097) vs GRAND-183 (2444), Lichess 11.2026, lichess.org/game/70hchC1j } ) 12... b4 13. Nd5 ( 13. Na4 $17 { [%cal Ba6a5,Bd6d5,Ba8c8,Bc7c6,Bf6e8] Typical practical setup (7 games): a5, d5, Rc8, Qc6, Ne8. 1-0 (36) TomIeuan (2170) vs Krosta (2254), Lichess 11.2026, lichess.org/game/Yn0oabn4 } ) ( 13. Nb1 $19 { [%cal Ga6a5] 1-0 (23) Castellano0778 (2009) vs FilosofoRey (2030), Lichess 11.2026, lichess.org/game/G5FasoUO } ) 13... Bxd5 14. exd5 a5 15. Kb1 $2 { Mistake: Stockfish -0.28 to -1.52. Black scores 54 % after this move, 56 % after the other moves. } ( 15. g5 $17 { [%cal Bf6h5,Ba5a4,Bb4b3,Bd8c7,Bd7c5] Typical practical setup (5 games): Nh5, a4, b3, Qc7+, Nc5. 1-0 (57) mohamedmosa88 (2220) vs LightNight7 (2213), Lichess 11.2026, lichess.org/game/Kuj5zEBN } ) ( 15. h4 $19 { [%cal Ba5a4,Bb4b3,Bd8b8,Bd7c5] Typical practical setup (5 games): a4, b3, Qb8, Nc5. 0-1 (45) TL88 (2271) vs chavezcandanga (2311), Lichess 11.2026, lichess.org/game/P3PfeLgD } ) 15... Nb6 $17 { [%cal Ba5a4,Bf6d7,Bd8c7,Bf8c8,Bb4b3] Typical practical setup (10 games): a4, Nd7, Qc7, Rfc8, b3. 1-0 (47) rsekar (2274) vs KhDan2023 (2269), Lichess 11.2026, lichess.org/game/V6L0XoaF } ) ( 9. Nd5 Nxd5 10. exd5 Bf5 11. Bd3 ( 11. Qd2 Nd7 12. Na5 $11 { [%cal Bd8c7,Be8g8,Bf7f5,Be7f6] Typical practical setup (11 games): Qc7, O-O, f5, Bf6. 0-1 (53) Lokomotiv1926 (2396) vs Lucky-Luke-Skywalker (2479), Lichess 11.2026, lichess.org/game/FBNXzBTb } ( 12. Bd3 $11 { [%cal Be8g8,Bf7f5,Ba8c8,Bd8c7,Bb7b6] Typical practical setup (6 games): O-O, f5, Rc8, Qc7, b6. 0-1 (39) gyxmjaje (2189) vs MusettiStyle (2346), Lichess 11.2026, lichess.org/game/va55sPo5 } ) ( 12. g4 $17 { [%cal Bf5g6,Bb7b5,Ba8c8,Be8g8,Bd8c7] Typical practical setup (5 games): Bg6, b5, Rc8, O-O, Qc7. 1-0 (85) wazir300 (1987) vs Dvl321 (2113), Lichess 11.2026, lichess.org/game/MYBZfIV9 } ) ) ( 11. c4 $11 { [%cal Bb8d7,Be8g8,Bf5g6,Be7g5,Bd8c7] Typical practical setup (16 games): Nd7, O-O, Bg6, Bg5, Qc7. 1-0 (22) elpensionado (2350) vs Quelvacho (2362), Lichess 11.2026, lichess.org/game/oFxqP2UW } ) 11... Bxd3 12. Qxd3 O-O $11 { [%cal Ba6a5,Bb8d7,Be7g5,Ba8c8,Bf5f4] Typical practical setup (11 games): a5, Nd7, Bg5, Rc8, f4. 1/2-1/2 (61) alphazerospeed (2424) vs ApasionadoMJ (2465), Lichess 11.2026, lichess.org/game/hmaTos6a } ) 9... O-O 10. O-O-O ( 10. g4 Nbd7 11. O-O-O { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4. } ( 11. g5 Nh5 12. O-O-O ( 12. h4 $17 { [%cal Bb7b5,Bd7b6,Bh5f4,Ba6a5] Typical practical setup (5 games): b5, Nb6, Nf4, a5. 1-0 (29) david8020 (2046) vs natsuki-Subaru-was-h (2140), Lichess 11.2026, lichess.org/game/yOOTzLlN } ) ( 12. Rg1 $14 { [%cal Ga8c8] 1-0 (55) S-FedKasCharer (2133) vs martele (2010), Lichess 11.2026, lichess.org/game/JsUO6pcf } ) 12... b5 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 Nh5. } ) ( 11. h4 b5 12. h5 ( 12. O-O-O { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4. } ) ( 12. g5 $11 { [%cal Gf6h5] 1-0 (56) Lem0nk (2218) vs Polladick_Airis (2212), Lichess 11.2026, lichess.org/game/D2DQ5xoW } ) 12... b4 $11 { [%cal Bf6e8,Bf7f5,Ba5a4,Bg7g6] Typical practical setup (14 games): Ne8, f5, a4, g6. 1-0 (36) sage_0310 (2422) vs FalconAbarca (2403), Lichess 11.2026, lichess.org/game/H7MKZFKj } ) ) ( 10. Nd5 Bxd5 $14 { [%cal Bb8d7,Bb7b5,Bd8c7,Ba5a4,Bf8e8] Typical practical setup (16 games): Nbd7, b5, Qc7, a4, Rfe8. 1-0 (45) Fatemeh_queenchess99 (2428) vs safyahmad1265 (2443), Lichess 11.2026, lichess.org/game/CjuGexHI } ) 10... Nbd7 11. g4 ( 11. Kb1 b5 12. g4 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. Kb1. } ( 12. h4 b4 $15 { [%cal Bd7b6,Ba5a4,Bg7g6,Bb4b3,Bd8c7] Typical practical setup (10 games): Nb6, a4, g6, b3, Qc7. 1-0 (36) carpet_diem (2195) vs chipunu (2194), Lichess 11.2026, lichess.org/game/0aQ5kpQh } ) ( 12. Nd5 $11 { [%cal Bd7b6,Ba6a5,Bf8c8,Bb5b4] Typical practical setup (16 games): Nb6, a5, Rfc8, b4. 1-0 (47) Sernikum (2342) vs Fueguino (2309), Lichess 11.2026, lichess.org/game/fVLjn0zs } ) ) ( 11. h4 b5 12. h5 $2 $15 { Mistake: Stockfish +1.10 to -0.43. Black scores 68 % after this move, 75 % after the other moves. [%cal Bd7b6,Bb5b4,Bg7g6,Bd6d5,Ba6a5] Typical practical setup (17 games): Nb6, b4, g6, d5, a5. 0-1 (22) squid2025 (2181) vs chipunu (2260), Lichess 11.2026, lichess.org/game/PP4iJBKP } ( 12. g4 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4. } ) ( 12. Kb1 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. Kb1 b5 12. h4. } ) 12... b4 { Refutation according to Stockfish } 13. Na4 d5 ) 11... b5 12. g5 ( 12. h4 b4 13. Nd5 ( 13. Ne2 $2 { Mistake: Stockfish +0.90 to -0.55. Black scores 50 % after this move, 61 % after the other moves. } 13... a5 14. Kb1 ( 14. h5 $19 { [%cal Bd7b6,Ba5a4,Bb4b3,Ba8c8,Bd6d5] Typical practical setup (5 games): Nb6, a4, b3, Rc8+, d5. 0-1 (15) instrnts (2097) vs veritas1903 (2126), Lichess 11.2026, lichess.org/game/QdbIQvvs } ) ( 14. Ng3 $19 { [%cal Ga5a4] 0-1 (27) Petrsgarri (2223) vs elvanvanero (2144), Lichess 11.2026, lichess.org/game/G54s2iCK } ) 14... a4 15. Nbc1 b3 $15 { [%cal Bd8b8,Bd5d4,Bf8c8,Bd7b6,Bf6e8] Typical practical setup (9 games): Qb8, d4, Rfc8, Nb6, Ne8. 1-0 (28) warshock (2243) vs Vova12345673 (2260), Lichess 11.2026, lichess.org/game/eooaFtbD } ) ( 13. Na4 $11 { [%cal Ba6a5,Bd8c7,Ba8c8,Bf6e8,Bd7c5] Typical practical setup (16 games): a5, Qc7, Rac8, Ne8, Nc5. 0-1 (23) Sko-Jropien (2306) vs nohope_warrior (2249), Lichess 11.2026, lichess.org/game/n2turCyz } ) 13... Bxd5 14. exd5 a5 15. Kb1 $2 { Mistake: Stockfish +0.20 to -1.10. Black scores 60 % after this move, 63 % after the other moves. } ( 15. h5 $4 { Mistake: Stockfish +0.20 to -1.73. Black scores 65 % after this move, 60 % after the other moves. } 15... a4 $19 { [%cal Bb4b3,Bf6d7,Bd8c7,Bf7f5] Typical practical setup (16 games): b3, Nd7, Qc7, f5. 0-1 (24) Alirejajunior8 (2289) vs glouglouglou123 (2324), Lichess 11.2026, lichess.org/game/9a3YM2Mk } ) ( 15. g5 $11 { [%cal Bd8c7,Bh5g3,Ba4a3,Bb4b3,Bf7f5] Typical practical setup (18 games): Qc7, Ng3, a3, b3, f5. 1-0 (30) Englishcrocodile (2069) vs aryamannkid (2452), Lichess 11.2026, lichess.org/game/HM0zlao0 } ) 15... a4 $17 { [%cal Bd8a5,Bd7b6,Ba4a3,Bb4b3,Bf8c8] Typical practical setup (43 games): Qa5, Nb6, a3, b3, Rc8. 0-1 (45) Autoridad (2286) vs wireless78 (2368), Lichess 11.2026, lichess.org/game/9bQGqfYW } ) ( 12. Kb1 b4 13. Nd5 ( 13. Ne2 $2 { Mistake: Stockfish +1.14 to -0.44. Black scores 38 % after this move, 50 % after the other moves. } 13... a5 14. Ng3 $17 { [%cal Bd5d4,Bd8a5,Bf8c8,Bf6e8,Bd7c5] Typical practical setup (19 games): d4, Qa5, Rfc8, Ne8, Nc5. 0-1 (29) Rickycobra (2207) vs MrSorcerer (2258), Lichess 11.2026, lichess.org/game/z8iSSAJW } ( 14. h4 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4 b4 13. Ne2 a5 14. Kb1. } ) ( 14. g5 $11 { [%cal Bf6e8,Bh5f4,Bb4b3,Ba4a3] Typical practical setup (7 games): Ne8, Nf4, b3, a3. 0-1 (32) Dennishevzky_Norbe (2301) vs NikolayArutyunov (2196), Lichess 11.2026, lichess.org/game/klvtBhzk } ) ) ( 13. Na4 $15 { [%cal Ba6a5,Bd8c7,Ba8c8,Bf8b8,Bd7c5] Typical practical setup (12 games): a5, Qc7, Rc8, Rfb8, Nc5. 1-0 (17) ph0rial (2446) vs Fastchess2345 (2495), Lichess 11.2026, lichess.org/game/bcfGLg4C } ) 13... Bxd5 14. exd5 a5 15. h4 $4 { Mistake: Stockfish +0.84 to -0.97. Black scores 59 % after this move, 38 % after the other moves. Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4 b4 13. Nd5 Bxd5 14. exd5 a5 15. Kb1. } ( 15. g5 Nh5 $14 { [%cal Bd7b6,Ba5a4,Ba8b8,Bh5f4] Typical practical setup (45 games): Nb6, a4, Rab8, Nf4. 1-0 (50) alimente (2444) vs firegus16 (2467), Lichess 11.2026, lichess.org/game/EsnU8TfB } ) ( 15. Nc1 $19 { [%cal Bd7b6,Bd8c7,Bf8c8,Ba5a4,Bb4b3] Typical practical setup (8 games): Nb6, Qc7, Rfc8, a4, b3. 1/2-1/2 (52) AFGMEE (2405) vs angry_dird (2488), Lichess 11.2026, lichess.org/game/Od33D2n3 } ) ) 12... Nh5 13. Nd5 ( 13. Kb1 Nb6 14. Na5 $14 { [%cal Bd8c7,Bb6c4,Bf8c8,Bh5f4,Ba6a5] Typical practical setup (15 games): Qc7, Nc4, Rc8, Nf4, a5. 1/2-1/2 (52) Direktor_parka (2482) vs Pepekan (2490), Lichess 11.2026, lichess.org/game/V2ovpPOv } ( 14. Nd5 $11 { [%cal Bc4c3,Bd8f6,Ba6a5,Be7b7,Bf7f5] Typical practical setup (10 games): c3, Qf6, a5, Qb7, f5. 1-0 (20) Jardineirodaamadora (2370) vs Monchi (2376), Lichess 11.2026, lichess.org/game/4cQiOZsF } ) ( 14. Qf2 $17 { [%cal Bd8c7,Bh5f4,Ba6a5,Bc4c3,Bb8b7] Typical practical setup (7 games): Qc7, Nf4, a5, c3, Rb7. 1/2-1/2 (54) qdlatyzg (2314) vs BlunderingKiwi (2255), Lichess 11.2026, lichess.org/game/tIZFcaTd } ) ) ( 13. h4 Nb6 14. Bxb6 $15 { [%cal Ba6a5,Ba8c8,Bh5f4,Bb5b4] Typical practical setup (6 games): a5, Rac8, Nf4, b4. 0-1 (52) Prosto_Lemom4ik228 (2356) vs Foulagge (2387), Lichess 11.2026, lichess.org/game/rzUKFCko } ( 14. Qf2 $15 { [%cal Gb6c4] 1-0 (50) strategic09 (2260) vs zgitara (2240), Lichess 11.2026, lichess.org/game/4FD5nTLc } ) ( 14. Kb1 $15 { [%cal Bb6c4,Ba8b8,Bh5f4,Bd8c7,Ba5a4] Typical practical setup (9 games): Nc4, Rb8, Nf4, Qc7, a4. 0-1 (34) Aloisf (2203) vs ilabahmet (2312), Lichess 11.2026, lichess.org/game/R3y1AOV9 } ) ) ( 13. Ne2 $2 { Mistake: Stockfish +0.82 to -0.53. Black scores 52 % after this move, 41 % after the other moves. } 13... a5 { Refutation according to Stockfish } 14. Na1 b4 ) 13... Bxd5 14. exd5 ( 14. Qxd5 $17 { [%cal Bd7b6,Ba8c8,Bf8d8,Bh5f4,Ba6a5] Typical practical setup (11 games): Nb6, Rac8, Rfd8, Nf4, a5. 0-1 (32) KeyboardKnight (2240) vs Hans_Steyn_71 (2263), Lichess 11.2026, lichess.org/game/A5ZmDXfn } ) 14... Nb6 15. Na5 ( 15. Kb1 $14 { [%cal Bf7f6,Ba8c8,Bc4c3,Bh5f4,Ba5a4] Typical practical setup (9 games): f6, Rc8, c3, Nf4, a4. 0-1 (39) AnnaSchach (2285) vs Sanbruh (2307), Lichess 11.2026, lichess.org/game/OZb5KQUM } ) ( 15. h4 $11 { [%cal Gh5g3] 0-1 (73) jqnnik207 (2259) vs michodov (2280), Lichess 11.2026, lichess.org/game/PjIIXqRR } ) 15... Qc7 $16 { [%cal Bf8e8,Bb6c4,Bg7g6,Bf7f5,Bh5f4] Typical practical setup (14 games): Rfe8, Nc4, g6, f5, Nf4. 0-1 (32) cik13295 (2405) vs faro456 (2412), Lichess 11.2026, lichess.org/game/xpGN8chx MOST FREQUENT MISTAKES BY WHITE IN THIS CHAPTER: 1) 13.Ne2? in 37 games, after 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4 b4. Mistake: Stockfish +0.90 to -0.55. Black scores 50 % after this move, 61 % after the other moves. 2) 15.h4?? in 35 games, after 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. Kb1 b4 13. Nd5 Bxd5 14. exd5 a5. Mistake: Stockfish +0.84 to -0.97. Black scores 59 % after this move, 38 % after the other moves. 3) 13.Ne2? in 34 games, after 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. Kb1 b4. Mistake: Stockfish +1.14 to -0.44. Black scores 38 % after this move, 50 % after the other moves. 4) 15.Kb1? in 29 games, after 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4 b4 13. Nd5 Bxd5 14. exd5 a5. Mistake: Stockfish +0.20 to -1.10. Black scores 60 % after this move, 63 % after the other moves. 5) 15.h5?? in 26 games, after 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. h4 b4 13. Nd5 Bxd5 14. exd5 a5. Mistake: Stockfish +0.20 to -1.73. Black scores 65 % after this move, 60 % after the other moves. } *'
+    },
+    {
+      title: '04 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 (12.8% total)',
+      event: '04 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 (12.8% total)',
+      eco: '?',
+      pgn: '1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 ( 7. Nf3 Be7 8. O-O ( 8. Bg5 Be6 9. Bxf6 ( 9. O-O Nbd7 10. Qd2 ( 10. h3 O-O $11 { [%cal Bb7b5,Bh7h6,Ba8c8,Bd8b6,Bf8e8] Typical practical setup (17 games): b5, h6, Rc8, Qb6, Rfe8. 1-0 (48) rvssranjaneyulu (2249) vs nursk1 (2209), Lichess 11.2026, lichess.org/game/q0AwHeGd } ) ( 10. a4 $11 { [%cal Be8g8,Ba8c8,Bh7h6,Bf8d8] Typical practical setup (13 games): O-O, Rc8, h6, Rfd8. 0-1 (38) AgniYugi (2254) vs eko6 (2229), Lichess 11.2026, lichess.org/game/TE4VBc2u } ) 10... O-O 11. Rad1 $15 { [%cal Bb7b5,Ba8c8,Bh7h6,Bd8c7,Bd7c5] Typical practical setup (12 games): b5, Rc8, h6, Qc7, Nc5. 0-1 (39) AsinoVolantee (2127) vs Meckie97 (2117), Lichess 11.2026, lichess.org/game/ZCOaEK8A } ( 11. Rfd1 $17 { [%cal Bb7b5,Ba8b8,Bd8c7,Bh7h6,Bf8c8] Typical practical setup (8 games): b5, Rb8, Qc7, h6, Rfc8. 0-1 (23) elpensionado (2402) vs YOGG (2456), Lichess 11.2026, lichess.org/game/gzpymjKw } ) ) ( 9. Qd2 $15 { [%cal Bb8d7,Be8g8,Bh7h6,Ba8c8,Bb7b5] Typical practical setup (15 games): Nbd7, O-O, h6, Rc8, b5. 0-1 (41) kars78 (2261) vs Nabukrieger (2255), Lichess 11.2026, lichess.org/game/8RJap39h } ) 9... Bxf6 10. Nd5 ( 10. O-O $11 { [%cal Bb8d7,Be8g8,Bf6e7,Bb7b5,Ba8c8] Typical practical setup (17 games): Nd7, O-O, Be7, b5, Rc8. 1/2-1/2 (95) KrUeL (2456) vs Silvo77 (2477), Lichess 11.2026, lichess.org/game/ewh05B4x } ) ( 10. Nd2 $11 { [%cal Ge8g8] 1-0 (44) Xb32 (2350) vs DenishevM (2481), Lichess 11.2026, lichess.org/game/8GrbDIuP } ) 10... Bxd5 11. Qxd5 $16 { [%cal Bd8c7,Bf6e7,Be8g8,Bb8d7,Bb7b5] Typical practical setup (18 games): Qc7, Be7, O-O, Nd7, b5. 1-0 (42) Peggles (2222) vs NedzmetdinovRasid (2140), Lichess 11.2026, lichess.org/game/5y9v0Ct7 } ( 11. exd5 $17 { [%cal Gg7g6] 0-1 (42) claudia17 (1875) vs AlexandrM1 (1987), Lichess 11.2026, lichess.org/game/zW5IqBJy } ) ) ( 8. h3 O-O 9. Be3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nf3 Be7 8. Be2 O-O 9. h3. } ( 9. O-O { Transposition, see chapter 04 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nf3 Be7 8. O-O O-O 9. h3. } ) ( 9. Bg5 $11 { [%cal Gb8c6] 1-0 (30) HanAd7483 (2352) vs MADMAX02 (2284), Lichess 11.2026, lichess.org/game/Y00WbWY8 } ) ) 8... O-O 9. h3 ( 9. Bg5 Be6 10. Bxf6 ( 10. Qd2 $15 { [%cal Bb8d7,Bd8c7,Ba8c8,Bb5b4,Bh7h6] Typical practical setup (18 games): Nbd7, Qc7, Rc8, b4, h6. 0-1 (23) elpensionado (2402) vs YOGG (2456), Lichess 11.2026, lichess.org/game/gzpymjKw } ) ( 10. h3 { Transposition, see chapter 04 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nf3 Be7 8. O-O O-O 9. h3 Be6 10. Bg5. } ) 10... Bxf6 11. Nd5 ( 11. Qd2 $11 { [%cal Gf6e7] 0-1 (64) Rohit_Sreraman (2034) vs wanglaoji321 (2087), Lichess 11.2026, lichess.org/game/fxsaC2GF } ) ( 11. Nd2 $11 { [%cal Gb7b5] 0-1 (28) alit2025 (2132) vs joaquindlr (2212), Lichess 11.2026, lichess.org/game/bQlN7EAg } ) 11... Nd7 $11 { [%cal Ba8c8,Bf8e8,Bb7b5,Bd7c5,Bg7g6] Typical practical setup (16 games): Rc8, Re8, b5, Nc5, g6. 0-1 (61) KrUeL (2444) vs MoonTeam64 (2455), Lichess 11.2026, lichess.org/game/B2mM601c } ) ( 9. Be3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nf3 Be7 8. Be2 O-O 9. O-O. } ) 9... Be6 10. Be3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nf3 Be7 8. Be2 O-O 9. O-O Be6 10. h3. } ( 10. Ng5 $11 { [%cal Bh7h6,Bd8c8,Bb8c6,Bb7b5,Bd7e6] Typical practical setup (8 games): h6, Qc8, Nc6, b5, Be6. 0-1 (34) BND (2164) vs Hezmariq (2214), Lichess 11.2026, lichess.org/game/d8UhbyOy } ) ( 10. Bg5 $11 { [%cal Bb8d7,Bh7h6,Bb7b5,Bd8b6,Ba8c8] Typical practical setup (12 games): Nbd7, h6, b5, Qb6, Rc8. 1-0 (48) rvssranjaneyulu (2249) vs nursk1 (2209), Lichess 11.2026, lichess.org/game/q0AwHeGd } ) ) ( 7. Nf5 Bxf5 8. exf5 d5 9. Bg5 ( 9. O-O $11 { [%cal Bb8c6,Bd5d4,Be5e4,Bf8e7,Be8g8] Typical practical setup (16 games): Nc6, d4, e4, Be7, O-O. 1-0 (39) GRplus (2196) vs LokyTheGreat (2365), Lichess 11.2026, lichess.org/game/7blirZnH } ) ( 9. f4 $17 { [%cal Ge5e4] 0-1 (16) Grandmaster_Raby (2052) vs minoulapin (2076), Lichess 11.2026, lichess.org/game/dQKx1gSo } ) 9... d4 10. Ne4 ( 10. Bxf6 $17 { [%cal Bf6d8,Bb8c6,Bf8e7,Be8g8] Typical practical setup (18 games): Qd8, Nc6, Be7, O-O. 1-0 (26) hudaverdi37 (2211) vs Captaintrunk (2233), Lichess 11.2026, lichess.org/game/etgsFAb1 } ) 10... Be7 $14 { [%cal Bb8c6,Bf6h4,Be8c8] Typical practical setup (10 games): Nc6, Bh4+, O-O-O. 1-0 (27) Zvambu (2138) vs SolmyrDbz (2243), Lichess 11.2026, lichess.org/game/wyS5vjrC } ) 7... Be6 8. Be3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. Be2. } ( 8. O-O Be7 9. f4 ( 9. Be3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. Be2 Be7 9. O-O. } ) ( 9. Kh1 O-O 10. f4 ( 10. Bg5 $11 { [%cal Bh7h6,Bd7e5,Bd8c7,Bb7b5,Ba8c8] Typical practical setup (7 games): h6, Ne5, Qc7, b5, Rc8. 0-1 (72) Viktor1804 (2132) vs Yosoyyomismoelmismo (2233), Lichess 11.2026, lichess.org/game/ty4rekHy } ) ( 10. Nd2 $15 { [%cal Gb7b5] 1-0 (30) ibohar (1874) vs tahatv1389 (1873), Lichess 11.2026, lichess.org/game/mpNRBhlV } ) 10... exf4 11. Bxf4 Nc6 { Transposition, see chapter 04 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be6 8. O-O Be7 9. f4 exf4 10. Bxf4 Nc6 11. Kh1 O-O. } ) 9... exf4 10. Bxf4 ( 10. Rxf4 $11 { [%cal Gb8c6] 1-0 (25) bakikhan (2100) vs droefsnoet (2105), Lichess 11.2026, lichess.org/game/CUC2QAXR } ) ( 10. Nd4 $11 { [%cal Gb8c6] 1-0 (31) HW9x9 (1965) vs MaYaVi80 (2189), Lichess 11.2026, lichess.org/game/Ta5BZoLa } ) 10... Nc6 11. Kh1 ( 11. Qd2 $14 { [%cal Be8g8,Bc6e5,Bd8c7] Typical practical setup (11 games): O-O, Ne5, Qc7. 1-0 (28) Cyber_tamizhan (2283) vs Landwirt-Opfer (2296), Lichess 11.2026, lichess.org/game/7mNGJz1q } ) ( 11. Qe1 $16 { [%cal Bc6e5,Bd8c7,Be8g8,Ba8c8,Bb7b5] Typical practical setup (8 games): Ne5, Qc7, O-O, Rac8, b5. 1-0 (28) oBol_l_lb_1 (2442) vs SchroedingersQueen (2377), Lichess 11.2026, lichess.org/game/gkgHY01d } ) 11... O-O 12. Nd4 ( 12. Qe1 $14 { [%cal Bc6e5,Bd8c7,Bg8h8,Bb7b5,Ba8c8] Typical practical setup (15 games): Ne5, Qc7, Kh8, b5, Rac8. 1-0 (13) Sri_king (2389) vs atmos2015 (2347), Lichess 11.2026, lichess.org/game/XB4hEqAR } ) ( 12. Bf3 $11 { [%cal Bc6e5,Ba8c8,Bd8c7,Bb7b5] Typical practical setup (11 games): Ne5, Rc8, Qc7, b5. 0-1 (39) edronga (2456) vs TaLLyBeE8 (2443), Lichess 11.2026, lichess.org/game/dX6kydFC } ) 12... Nxd4 $14 { [%cal Ba8c8,Bb7b5,Bf8d8,Bc7c5,Bg7g6] Typical practical setup (16 games): Rac8, b5, Rfd8, Qc5, g6. 1-0 (32) danemaen (2324) vs Dekster64 (2314), Lichess 11.2026, lichess.org/game/HLxsN5tB } ) ( 8. Bg5 Be7 9. Bxf6 ( 9. O-O Nbd7 10. f4 ( 10. Qd2 O-O 11. Rad1 $15 { [%cal Bb7b5,Ba8c8,Bd8c7,Bd6d5,Bf7f5] Typical practical setup (16 games): b5, Rac8, Qc7, d5, f5. 0-1 (39) Friendgustaf (2420) vs Moelli-e6 (2327), Lichess 11.2026, lichess.org/game/UCY9AA81 } ( 11. Kh1 $15 { [%cal Ba8c8,Bd8c7,Bb5b4] Typical practical setup (6 games): Rc8, Qc7, b4. 1-0 (26) Nazeri1234 (1998) vs ranjbar86 (2274), Lichess 11.2026, lichess.org/game/zQ7um9Pa } ) ( 11. f3 $15 { [%cal Bh7h6,Bb7b5,Bd8c7,Ba8c8,Bd7f6] Typical practical setup (8 games): h6, b5, Qc7, Rc8, Nf6. 1/2-1/2 (63) hwylly (2342) vs floydian94 (2168), Lichess 11.2026, lichess.org/game/XFgv1vWe } ) ) ( 10. Kh1 O-O $15 { [%cal Bd7e5,Bd8c7,Ba8c8,Be6c4,Bb5b4] Typical practical setup (17 games): Ne5, Qc7, Rc8, Bc4, b4. 0-1 (72) Viktor1804 (2132) vs Yosoyyomismoelmismo (2233), Lichess 11.2026, lichess.org/game/ty4rekHy } ) 10... exf4 $14 { [%cal Be6d7,Be8g8,Bb7b5,Ba8d8] Typical practical setup (13 games): Bd7, O-O, b5, Rad8. 1-0 (34) NicciRush (2214) vs ChesshnLCA (2325), Lichess 11.2026, lichess.org/game/oh7KEBRr } ) ( 9. Qd2 Nbd7 10. O-O-O ( 10. f3 b5 $15 { [%cal Bb5b4,Ba8c8,Be8g8,Bh7h6,Bd8c7] Typical practical setup (9 games): b4, Rc8, O-O, h6, Qc7. 0-1 (16) chesssman2010 (2228) vs ShinonomeEna (2206), Lichess 11.2026, lichess.org/game/tV2OdmSZ } ) ( 10. O-O { Transposition, see chapter 04 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be6 8. Bg5 Be7 9. O-O Nbd7 10. Qd2. } ) 10... b5 $11 { [%cal Ba8c8,Bb5b4,Be8g8,Bd8c7,Ba6a5] Typical practical setup (13 games): Rc8, b4, O-O, Qc7, a5. 1-0 (66) BipolarDisorder0 (2204) vs ChtentsovArtem (2199), Lichess 11.2026, lichess.org/game/LcOOx6z6 } ) 9... Bxf6 10. Nd5 ( 10. Qd3 O-O 11. O-O-O $11 { [%cal Bf6e7,Bb8c6,Bd8c7,Bb7b5,Ba8c8] Typical practical setup (13 games): Be7, Nc6, Qc7, b5, Rc8. 0-1 (52) Pipito_The_Conqueror (2448) vs SBMotion (2436), Lichess 11.2026, lichess.org/game/6HQKozul } ( 11. Rd1 $11 { [%cal Bf6e7,Bd8c7,Ba8c8,Bg8h8,Bb7b5] Typical practical setup (7 games): Be7, Qc7, Rc8, Kh8, b5. 0-1 (48) Bennerbeatbox (2395) vs pachierlagrave (2294), Lichess 11.2026, lichess.org/game/J8z4KtU4 } ) ) ( 10. O-O $11 { [%cal Bb8c6,Be8g8,Bd8c7,Bf6e7,Bb7b5] Typical practical setup (16 games): Nc6, O-O, Qc7, Be7, b5. 0-1 (56) Katzik (2401) vs Villafuerte_Dr (2409), Lichess 11.2026, lichess.org/game/H3jGMP4u } ) 10... Bxd5 11. Qxd5 ( 11. exd5 $17 { [%cal Gf6g5] 1-0 (23) Amirali_Nasiri_20 (2022) vs SelectPizza (2049), Lichess 11.2026, lichess.org/game/rxMvOYC6 } ) 11... Nc6 12. c3 $14 { [%cal Be8g8,Bf6e7,Bd8c7,Ba8c8,Bb5b4] Typical practical setup (10 games): O-O, Be7, Qc7, Rc8, b4. 1-0 (57) alvomat (2129) vs kh_M (2211), Lichess 11.2026, lichess.org/game/cBVo14Zf } ( 12. O-O-O $16 { [%cal Bf6e7,Be8g8,Bd8c7,Ba8c8,Bc6b4] Typical practical setup (10 games): Be7, O-O, Qc7, Rc8, Nb4. 0-1 (33) VitorEscalante00 (2227) vs sergiojovelino (2179), Lichess 11.2026, lichess.org/game/6RRQmRdn } ) ( 12. O-O $14 { [%cal Gd8c7] 1-0 (48) Slowhand777 (2243) vs sozabig2345 (2202), Lichess 11.2026, lichess.org/game/1jw1aoGx } ) ) 8... Be7 { Continuation of the main line there: } 9. O-O O-O 10. f4 exf4 11. Bxf4 Nc6 12. Kh1 ( 12. Nd5 $2 { Mistake: Stockfish +0.28 to -0.95. Black scores 27 % after this move, 48 % after the other moves. } 12... Nxe4 { Refutation according to Stockfish } 13. Be3 Bxd5 ) 12... Ne5 13. Nd4 Rc8 { Fewer than 20 games from here, continuing with the most played move (19 games). } 14. Nxe6 fxe6 15. Bxe5 dxe5 $15 { [%cal Bd8d4,Be7b4,Bb6c6,Be4f2] Typical practical setup (8 games): Rd4, Bb4, Qc6, Nf2+. 0-1 (33) chesspartha (2187) vs jonathan_fox (2131), Lichess 11.2026, lichess.org/game/2l7l8WOa } *'
+    },
+    {
+      title: '05 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 (12.7% total)',
+      event: '05 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 (12.7% total)',
+      eco: '?',
+      pgn: '1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 ( 7. O-O Be7 8. Be3 ( 8. f4 O-O 9. f5 ( 9. e5 $15 { [%cal Bf6d7,Be7c5,Bd8b6,Bb8c6,Bc8b7] Typical practical setup (19 games): Nfd7, Bc5, Qb6+, Nc6, Bb7. 1/2-1/2 (35) Cyndaquilk (2312) vs AdventureInTheChess3 (2191), Lichess 11.2026, lichess.org/game/v2Q7E80a } ) ( 9. Kh1 b5 10. Bb3 ( 10. Bd3 $11 { [%cal Bb5b4,Be6e5,Bb8d7,Bd8c7,Ba8c8] Typical practical setup (11 games): b4, e5, Nd7, Qc7, Rc8. 0-1 (40) Papador (2168) vs Tungsten0904 (2153), Lichess 11.2026, lichess.org/game/pS5cBAPd } ) 10... Bb7 $15 { [%cal Be6e5,Be4b7,Bb5b4,Bb8c6,Bg8h8] Typical practical setup (13 games): e5, Bb7, b4, Nc6, Kh8. 0-1 (23) SeleneDeAfrodita (2032) vs ChessGrinder46869332 (2090), Lichess 11.2026, lichess.org/game/XCOB1q32 } ) 9... b5 $15 { [%cal Be6e5,Bb5b4,Bd8b6,Bb8d7,Be4b7] Typical practical setup (8 games): e5, b4, Qb6, Nd7, Bb7. 1-0 (25) MIBenjaminmela (2476) vs Davit_Barg (2449), Lichess 11.2026, lichess.org/game/Y85ybCy4 } ) ( 8. Bg5 { Transposition, see chapter 02 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. Bc4 Be7 8. O-O. } ) 8... O-O 9. f4 ( 9. h3 b5 $15 { [%cal Bb8c6,Bd8c7,Bb5b4,Ba8c8] Typical practical setup (16 games): Nc6, Qc7, b4, Rc8. 0-1 (28) neptaliretiredgooner (2240) vs Enakentiy (2239), Lichess 11.2026, lichess.org/game/y25l7xkA } ) ( 9. f3 b5 $11 { [%cal Bc8b7,Bd8c7,Bb8c6,Bb5b4,Bd7c5] Typical practical setup (14 games): Bb7, Qc7, Nc6, b4, Nc5. 0-1 (16) MMHHL (2180) vs Tibko86 (2277), Lichess 11.2026, lichess.org/game/PUZGsIBU } ) 9... b5 10. Bd3 ( 10. Bb3 { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. O-O O-O 9. Be3 b5 10. f4. } ) 10... Bb7 $16 { [%cal Bf6d5,Bb8d7,Bd8c7,Be6e5,Be7c5] Typical practical setup (19 games): Nd5, Nbd7, Qc7, e5, Bc5. 1-0 (21) Kholismn (2288) vs KiddDDG-993 (2241), Lichess 11.2026, lichess.org/game/dHLKUg0y } ) ( 7. Be3 Be7 8. f3 ( 8. Bb3 { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. Be3. } ) ( 8. O-O { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. O-O Be7 8. Be3. } ) 8... O-O 9. Qd2 ( 9. Bb3 { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. Be3 O-O 9. f3. } ) ( 9. O-O { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. O-O Be7 8. Be3 O-O 9. f3. } ) 9... b5 10. Bb3 { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. Be3 O-O 9. f3 b5 10. Qd2. } ( 10. Bd3 $19 { [%cal Bc8d7,Bb5b4,Bd6d5,Bf6h5] Typical practical setup (5 games): Bd7, b4, d5, Nh5. 1-0 (30) cn032015 (2151) vs simplicityisfun (2108), Lichess 11.2026, lichess.org/game/E8dnKSY2 } ) ( 10. Be2 $15 { [%cal Gb5b4] 1-0 (32) Geraldteng (2037) vs jirisvd (2051), Lichess 11.2026, lichess.org/game/KtWvPd5Z } ) ) 7... Be7 8. O-O ( 8. Be3 O-O 9. f3 ( 9. Qe2 b5 10. O-O-O ( 10. f3 Bb7 11. O-O-O $2 { Mistake: Stockfish -0.06 to -1.23. Black scores 50 % after this move, 62 % after the other moves. } ( 11. g4 $11 { [%cal Bb8c6,Bb5b4,Bd6d5,Bf6d7,Ba6a5] Typical practical setup (9 games): Nc6, b4, d5, Nfd7, a5. 0-1 (27) Priladyshev68 (2227) vs MrSorcerer (2286), Lichess 11.2026, lichess.org/game/SGFIrXWK } ) 11... Nbd7 $16 { [%cal Ba8c8,Bf6d7,Bb5b4,Bd6d5,Ba6a5] Typical practical setup (12 games): Rc8, Nd7, b4, d5, a5. 0-1 (29) ich2 (2390) vs patzer001 (2400), Lichess 11.2026, lichess.org/game/scyhiwF3 } ) ( 10. a3 Bb7 $11 { [%cal Bb8c6,Bd8c7,Ba8c8,Bd6d5,Bd7e5] Typical practical setup (17 games): Nc6, Qc7, Rc8, d5, Ne5. 1-0 (41) FatalMove13 (2497) vs Gruscha (2489), Lichess 11.2026, lichess.org/game/7M2ZDmUd } ) 10... b4 11. Na4 ( 11. e5 $19 { [%cal Gb4c3] 0-1 (31) GranTorre (2255) vs Tibko86 (2328), Lichess 11.2026, lichess.org/game/MCJqkOW4 } ) 11... Nxe4 $11 { [%cal Bc8b7,Bd6d5,Be4c3,Bd8c7,Bb8d7] Typical practical setup (16 games): Bb7, d5, Nc3, Qc7, Nd7. 0-1 (37) Ramina-Akula (2414) vs DeeplyEpicI (2462), Lichess 11.2026, lichess.org/game/zs9KZgxJ } ) ( 9. g4 Nc6 10. g5 $16 { [%cal Bd7e5,Bb7b5,Bg7g6] Typical practical setup (17 games): Nde5, b5, g6. 1-0 (22) Jean_Todorovich (2413) vs Mikael22122021 (2368), Lichess 11.2026, lichess.org/game/7RE2aFrp } ( 10. Nxc6 $14 { [%cal Bd6d5,Be6e5,Ba6a5,Bd8f6] Typical practical setup (5 games): d5, e5, a5, Qf6. 1-0 (30) neron1948 (2282) vs NikitaSobolev (2350), Lichess 11.2026, lichess.org/game/gafCXjo6 } ) ( 10. Rg1 $11 { [%cal Gd6d5] 0-1 (14) TheGreatBiba (1962) vs kolkatachessking (2076), Lichess 11.2026, lichess.org/game/88px3pDU } ) ) 9... b5 10. Qd2 ( 10. a3 Bb7 11. Qd2 ( 11. O-O { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. O-O O-O 9. Be3 b5 10. a3 Bb7 11. f3. } ) ( 11. Qe2 $11 { [%cal Bb8c6,Bd8c7,Ba8c8,Bd6d5,Bb5b4] Typical practical setup (18 games): Nc6, Qc7, Rc8, d5, b4. 1-0 (41) FatalMove13 (2497) vs Gruscha (2489), Lichess 11.2026, lichess.org/game/7M2ZDmUd } ) 11... Nbd7 $14 { [%cal Ba8c8,Bd8c7,Bd6d5,Bd7e5] Typical practical setup (13 games): Rc8, Qc7, d5, Ne5. 1-0 (40) pacotripa (2275) vs miscreant_smile (2272), Lichess 11.2026, lichess.org/game/MOdfDd6Z } ) ( 10. O-O { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. O-O O-O 9. Be3 b5 10. f3. } ) 10... Bb7 11. O-O-O ( 11. g4 Nc6 $11 { [%cal Bd6d5,Bd8c7,Bb5b4,Bf6d7,Ba8c8] Typical practical setup (11 games): d5, Qc7, b4, Nd7, Rac8. 0-1 (41) lepenci2 (2259) vs gmyusupov (2216), Lichess 11.2026, lichess.org/game/sX7jQFfz } ) ( 11. Bxe6 $11 { [%cal Bd8d7,Bb5b4,Bc6e5,Ba6a5,Ba8c8] Typical practical setup (10 games): Qd7, b4, Ne5, a5, Rc8. 0-1 (39) Nimzo-Kenyan (2218) vs Tanhuser (2237), Lichess 11.2026, lichess.org/game/MrSGG8vh } ) 11... Nbd7 12. g4 ( 12. Bxe6 $17 { [%cal Bd8a5,Ba8c8,Bd7e5,Bb5b4,Bd6d5] Typical practical setup (5 games): Qa5, Rc8, Ne5, b4, d5. 1-0 (58) oscarvacario (2140) vs michaelsqin (2185), Lichess 11.2026, lichess.org/game/Eh19M2bR } ) ( 12. Kb1 $11 { [%cal Gb5b4] 0-1 (24) Gustav-Baecker (2366) vs PlanAndAttack (2272), Lichess 11.2026, lichess.org/game/uY1BMOOp } ) 12... Nc5 $14 { [%cal Bf6d7,Ba8c8,Bb5b4,Bd6d5,Ba5a4] Typical practical setup (11 games): Nfd7, Rc8, b4, d5, a4. 1-0 (22) McJerryBFF3338888 (2317) vs Apol06 (2322), Lichess 11.2026, lichess.org/game/4flq7RSb } ) ( 8. g4 O-O 9. g5 ( 9. h4 $11 { [%cal Gd6d5] 0-1 (30) Taupe_cosmique (2185) vs CarniworA (2051), Lichess 11.2026, lichess.org/game/mO7maESh } ) ( 9. Rg1 $15 { [%cal Gd6d5] 0-1 (32) mrcue (2208) vs alexgr1953 (2273), Lichess 11.2026, lichess.org/game/EtYMF5W0 } ) 9... Nfd7 10. h4 ( 10. Rg1 Nc5 $14 { [%cal Be6e5,Bb5b4,Bc8b7,Bf7f6,Bb8d7] Typical practical setup (14 games): e5, b4, Bb7, f6, Nbd7. 1-0 (35) Kayrosas (2459) vs TimeToGetFolded (2460), Lichess 11.2026, lichess.org/game/wHMREZjY } ) ( 10. Bxe6 $11 { [%cal Bd8a5,Bb8c6,Bd7c5,Bg8h8,Bg7g6] Typical practical setup (7 games): Qa5, Nc6, Nc5, Kh8, g6. 0-1 (26) JiyaJeet (2472) vs Toxic_Knight17 (2480), Lichess 11.2026, lichess.org/game/ekFa9bw4 } ) 10... Nc5 $14 { [%cal Bb8c6,Bc8b7,Bd8c7,Bb5b4] Typical practical setup (16 games): Nc6, Bb7, Qc7, b4. 1-0 (29) COUNTERREVOLUTIONAXE (2315) vs TiemeV (2312), Lichess 11.2026, lichess.org/game/cvS2d9gw } ) 8... O-O 9. f4 ( 9. Be3 b5 10. a3 ( 10. f4 Bb7 11. e5 $15 { [%cal Bf6d5,Bg7g6,Bb8d7,Bg8h8,Be7c5] Typical practical setup (16 games): Nd5, g6, Nd7, Kh8, Bc5. 0-1 (36) haso2022 (2464) vs Louizor (2386), Lichess 11.2026, lichess.org/game/dMNvHYvc } ( 11. f5 $17 { [%cal Ge6e5] 0-1 (18) babel77 (2203) vs PawnBreaking (2311), Lichess 11.2026, lichess.org/game/ScYaAn3h } ) ( 11. Bxe6 $19 { [%cal Gf7e6] 0-1 (28) Geddo7298g (1847) vs pacocamino1958 (2113), Lichess 11.2026, lichess.org/game/erhwPIzQ } ) ) ( 10. f3 Bb7 11. Qd2 $15 { [%cal Ba8c8,Bd7b6,Bb5b4,Bd8c7,Bd6d5] Typical practical setup (15 games): Rc8, Nb6, b4, Qc7, d5. 0-1 (50) JohnBuryman (2309) vs Drakon1976 (2349), Lichess 11.2026, lichess.org/game/nclV5X6M } ( 11. Nce2 $15 { [%cal Bd7c5,Bb5b4,Bd8c7,Bb8c6,Bd6d5] Typical practical setup (8 games): Nc5, b4, Qc7, Nc6, d5. 0-1 (92) Redpicca (2089) vs Chessman_0816 (2182), Lichess 11.2026, lichess.org/game/ZnlIghkH } ) ( 11. Qe2 $15 { [%cal Ba8c8,Bb5b4,Bc6e5,Ba6a5,Bf8d8] Typical practical setup (10 games): Rc8, b4, Ne5, a5, Rfd8. 1-0 (56) caissawaskind (2115) vs rutra (2083), Lichess 11.2026, lichess.org/game/Qcq786Ir } ) ) 10... Bb7 11. f3 ( 11. Bxe6 $17 { [%cal Bd8e8,Bb8d7,Bg8h8,Bc6e5] Typical practical setup (6 games): Qe8, Nbd7, Kh8, Ne5. 0-1 (30) kraulin (1946) vs Procroefe01 (1940), Lichess 11.2026, lichess.org/game/6K5V6VP1 } ) ( 11. Qd3 $17 { [%cal Gb8d7] 0-1 (50) SophalJamil (2103) vs michaelsqin (2165), Lichess 11.2026, lichess.org/game/FgSTQR5M } ) 11... Nbd7 12. Qd2 $11 { [%cal Ba8c8,Bd7b6,Be5c4,Bd6d5,Bf8d8] Typical practical setup (11 games): Rc8, Nb6, Nc4, d5, Rfd8. 1-0 (40) pacotripa (2275) vs miscreant_smile (2272), Lichess 11.2026, lichess.org/game/MOdfDd6Z } ( 12. Bxe6 $17 { [%cal Gf7e6] 0-1 (52) aabbas2020 (2141) vs gels45 (2164), Lichess 11.2026, lichess.org/game/YKOtgslA } ) ( 12. Qe1 $15 { [%cal Ga8c8] 0-1 (57) Rsoca (2110) vs reclusiveNE (2341), Lichess 11.2026, lichess.org/game/6NJQmXeB } ) ) ( 9. Kh1 Qc7 10. f4 { Transposition, see chapter 05 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bc4 e6 7. Bb3 Be7 8. O-O O-O 9. f4 Qc7 10. Kh1. } ( 10. Bg5 Nc6 11. f4 ( 11. Nxc6 $15 { [%cal Gb7c6] 0-1 (33) Deniko1945 (1965) vs YouJay (2060), Lichess 11.2026, lichess.org/game/Ik7X6tU4 } ) ( 11. Nde2 $15 { [%cal Gb7b5] 0-1 (35) Amidamaruu (2138) vs Pozejdon (2219), Lichess 11.2026, lichess.org/game/zDF7tX3L } ) 11... Bd7 $14 { [%cal Be6e5,Bb7b5,Ba8d8,Bc7c5,Bg8h8] Typical practical setup (10 games): e5, b5, Rad8, Qc5, Kh8. 1-0 (36) Vusam (2162) vs Kaushik71 (2069), Lichess 11.2026, lichess.org/game/zLr2lEh3 } ) ( 10. f3 $11 { [%cal Gb7b5] 0-1 (33) Boston46 (2294) vs Artur70 (2196), Lichess 11.2026, lichess.org/game/eJhZzTzN } ) ) 9... Qc7 10. f5 ( 10. Be3 b5 11. a3 ( 11. f5 $17 { [%cal Be6e5,Bb5b4,Bc8b7,Bd7f6] Typical practical setup (13 games): e5, b4, Bb7, Nf6. 0-1 (28) MagiqueRoger (2427) vs M112233445566778899 (2281), Lichess 11.2026, lichess.org/game/QTsDF6oK } ) ( 11. Qf3 $17 { [%cal Bb5b4,Bd7c5,Ba8c8] Typical practical setup (8 games): b4, Nc5, Rac8. 1-0 (29) koba-daviti-1966 (2014) vs MenfousDetout (2096), Lichess 11.2026, lichess.org/game/HOLbDOJB } ) 11... Bb7 $11 { [%cal Bb8d7,Be6e5,Bd6d5] Typical practical setup (19 games): Nbd7, e5, d5. 1-0 (29) richard_rapport22 (2301) vs Chessnut66 (2229), Lichess 11.2026, lichess.org/game/7jb6NNyP } ) ( 10. Kh1 b5 11. a3 ( 11. f5 $17 { [%cal Be6e5,Bc8b7,Bh7h6,Bb8d7,Bf8e8] Typical practical setup (12 games): e5, Bb7, h6, Nd7, Rfe8. 0-1 (30) aditya_harlan (2187) vs LuisGarciaCuenda (2235), Lichess 11.2026, lichess.org/game/NUv4evo8 } ) ( 11. e5 $17 { [%cal Be5c5,Bc8b7] Typical practical setup (6 games): Qc5, Bb7. 1-0 (23) TheBigPhoenix (2306) vs Yazj (2274), Lichess 11.2026, lichess.org/game/CZKWQljD } ) 11... Nc6 12. f5 $11 { [%cal Be6e5,Bf8d8,Bc8b7,Bf6g4,Bh7h6] Typical practical setup (15 games): e5, Rd8, Bb7, Ng4, h6. 1-0 (29) excelsior13 (2393) vs licketgunmetal (2497), Lichess 11.2026, lichess.org/game/ewGtmfkz } ( 12. Be3 $15 { [%cal Bc8b7,Be6e5,Ba8d8,Bg8h8,Bf6d7] Typical practical setup (13 games): Bb7, e5, Rd8, Kh8, Nd7. 1/2-1/2 (32) catalanovich (2314) vs ClickhopX (2324), Lichess 11.2026, lichess.org/game/7mDyO92z } ) ( 12. Nxc6 $15 { [%cal Gc7c6] 0-1 (24) kerrberos (2273) vs SurreyCat (2321), Lichess 11.2026, lichess.org/game/Ri6eC77u } ) ) 10... e5 11. Nde2 ( 11. Nf3 $14 { [%cal Bb7b5,Bb8c6,Bd7f6,Bh7h6,Ba8c8] Typical practical setup (15 games): b5, Nc6, Nf6, h6, Rac8. 0-1 (23) MindfulGuru (2396) vs rumiek (2369), Lichess 11.2026, lichess.org/game/vpEwRuYa } ) ( 11. Ne6 $19 { [%cal Gf7e6] 0-1 (15) jul7184 (2239) vs Kartapoux (2374), Lichess 11.2026, lichess.org/game/TAiGKsjb } ) 11... b5 12. Ng3 { Fewer than 20 games from here, continuing with the most played move (18 games). } 12... Bb7 13. Bg5 Nbd7 14. Bxf6 Nxf6 15. Nh5 b4 $16 { [%cal Ba8c8,Bh7h6,Bc7c5,Bf8d8,Ba6a5] Typical practical setup (9 games): Rac8, h6, Qc5, Rfd8, a5. 1-0 (33) Sans_voir (2195) vs fmezaag (2281), Lichess 11.2026, lichess.org/game/koiAFLVQ MOST FREQUENT MISTAKES BY WHITE IN THIS CHAPTER: 1) 11.O-O-O? in 15 games, after 6. Bc4 e6 7. Bb3 Be7 8. Be3 O-O 9. Qe2 b5 10. f3 Bb7. Mistake: Stockfish -0.06 to -1.23. Black scores 50 % after this move, 62 % after the other moves. } *'
+    },
+    {
+      title: '06 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 (9.1% total)',
+      event: '06 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 (9.1% total)',
+      eco: '?',
+      pgn: '1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 e5 7. Nb3 ( 7. Nde2 Be6 8. Be3 ( 8. g4 $11 { [%cal Bf8e7,Bh7h5,Bf6d7,Bb8c6,Bg7g6] Typical practical setup (12 games): Be7, h5, Nd7, Nc6, g6. 1-0 (36) Avishi27 (2054) vs bh2026 (2086), Lichess 11.2026, lichess.org/game/2ntzo4MO } ) ( 8. Ng3 $15 { [%cal Bf8e7,Bb8d7,Be8g8,Bd8c7,Bb7b5] Typical practical setup (12 games): Be7, Nbd7, O-O, Qc7, b5. 1-0 (33) NikoDelic123 (2051) vs underzo (2066), Lichess 11.2026, lichess.org/game/h9SsZ6Sy } ) 8... Be7 9. Qd2 ( 9. Ng3 $15 { [%cal Bb8d7,Be8g8,Bd8c7,Bb7b5,Bd6d5] Typical practical setup (12 games): Nbd7, O-O, Qc7, b5, d5. 1-0 (28) Avishi27 (2026) vs Nastia06 (2104), Lichess 11.2026, lichess.org/game/j8z8bpl2 } ) ( 9. g4 $15 { [%cal Bf6d7,Bb7b5,Be8g8,Bd5d4,Bf7f5] Typical practical setup (7 games): Nd7, b5, O-O, d4, f5. 0-1 (20) makpearl (2183) vs MoveTheWood (2244), Lichess 11.2026, lichess.org/game/71R7OJQU } ) 9... Nbd7 $14 { [%cal Bh7h5,Be8g8,Bd8c7,Bd7b6,Ba8c8] Typical practical setup (19 games): h5, O-O, Qc7, Nb6, Rc8. 0-1 (24) chesselias1977 (2226) vs faro456 (2365), Lichess 11.2026, lichess.org/game/DHUnapO2 } ) ( 7. Nf5 Bxf5 8. exf5 d5 $15 { [%cal Bd5d4,Bf8e7,Bd8a5,Bb8c6,Be8g8] Typical practical setup (19 games): d4, Be7, Qa5, Nc6, O-O. 0-1 (16) omarayman2015 (2050) vs WulffStettin (2154), Lichess 11.2026, lichess.org/game/2qNlgLRb } ) 7... Be6 8. Be3 { Transposition, see chapter 03 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3. } ( 8. Bg5 Be7 9. Qd2 ( 9. Bxf6 Bxf6 10. Nd5 ( 10. Qd2 $17 { [%cal Bf6g5,Bb8c6,Be8g8,Ba8c8] Typical practical setup (6 games): Bg5, Nc6, O-O, Rac8. 1-0 (41) NCosic (2100) vs lesterleapsin (1966), Lichess 11.2026, lichess.org/game/3DubLXAW } ) ( 10. Be2 $17 { [%cal Gb8c6] 1-0 (34) Fisher_21 (2140) vs kAu500 (2167), Lichess 11.2026, lichess.org/game/Z1ybIzgY } ) 10... Bxd5 $16 { [%cal Bf6e7,Bb8d7,Be8g8,Bc6b4,Ba6a5] Typical practical setup (15 games): Be7, Nd7, O-O, Nb4, a5. 0-1 (27) DimkaBDA (2205) vs ScotchBonnet (2326), Lichess 11.2026, lichess.org/game/4oRq506b } ) ( 9. Bd3 $15 { [%cal Bh7h6,Be8g8,Bb7b5,Ba8c8,Bd7c5] Typical practical setup (19 games): h6, O-O, b5, Rc8, Nc5. 1-0 (52) Nejmeddined (2354) vs Absurd_Philosopher (2292), Lichess 11.2026, lichess.org/game/k5lV2jvN } ) 9... Nbd7 10. O-O-O ( 10. Be2 { Transposition, see chapter 04 after 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be6 8. Bg5 Be7 9. Qd2 Nbd7 10. f3. } ) ( 10. h4 $11 { [%cal Bh7h6,Bb5b4,Bd8c7,Be8g8,Ba6a5] Typical practical setup (11 games): h6, b4, Qc7, O-O, a5. 0-1 (39) Caminodelacumbre (2462) vs Gres7 (2471), Lichess 11.2026, lichess.org/game/idEYbncC } ) 10... b5 11. h4 $15 { [%cal Bd8c7,Ba8c8,Bd7b6,Bh7h6,Ba6a5] Typical practical setup (19 games): Qc7, Rc8, Nb6, h6, a5. 0-1 (40) Patho77 (2469) vs SBMotion (2417), Lichess 11.2026, lichess.org/game/jHh3BoqX } ( 11. g4 $2 $17 { Mistake: Stockfish -0.28 to -1.69. Black scores 50 % after this move, 37 % after the other moves. [%cal Bh7h6,Bb5b4,Be8g8,Ba8b8,Ba5a4] Typical practical setup (14 games): h6, b4, O-O, Rb8, a4. 1-0 (62) Enthilmarc (2336) vs ShaikMohammed (2240), Lichess 11.2026, lichess.org/game/fGdzd5Xm } 11... b4 { Refutation according to Stockfish } 12. Ne2 a5 ) ( 11. Kb1 $15 { [%cal Be8g8,Ba8c8,Bd8c7,Bb6c4,Ba5a4] Typical practical setup (12 games): O-O, Rc8, Qc7, Nc4, a4. 0-1 (22) Calonia007 (2172) vs RobPab (2172), Lichess 11.2026, lichess.org/game/yaaYD8Da } ) ) ( 8. Nd5 Bxd5 9. exd5 Nbd7 10. Be3 ( 10. c4 $11 { [%cal Bf8e7,Ba5a4,Bf6h5,Be8g8,Bf7f5] Typical practical setup (6 games): Be7, a4, Nh5, O-O, f5. 0-1 (46) Shumen1977 (2303) vs wegadikuki (2354), Lichess 11.2026, lichess.org/game/vL4g3ZFn } ) ( 10. Bg5 $11 { [%cal Bf8e7,Bd8c7,Bh7h6,Bd7b6,Be8g8] Typical practical setup (16 games): Be7, Qc7, h6, Nb6, O-O. 0-1 (23) letsplay08 (2347) vs luap_on_top (2321), Lichess 11.2026, lichess.org/game/9UMK3ihF } ) 10... Rc8 $14 { [%cal Bb7b6,Bd8c7,Bf8e7,Bd7c5,Be8g8] Typical practical setup (12 games): b6, Qc7, Be7, Nc5, O-O. 1-0 (30) Radomir1975 (2416) vs Sait-0505 (2403), Lichess 11.2026, lichess.org/game/X61rhzLP } ) 8... Be7 { Continuation of the main line there: } 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 12. g5 Nh5 13. Nd5 ( 13. Ne2 $2 { Mistake: Stockfish +0.82 to -0.53. Black scores 52 % after this move, 41 % after the other moves. } 13... a5 { Refutation according to Stockfish } 14. Na1 b4 ) 13... Bxd5 14. exd5 Nb6 15. Na5 Qc7 $16 { [%cal Bf8e8,Bb6c4,Bg7g6,Bf7f5,Bh5f4] Typical practical setup (14 games): Rfe8, Nc4, g6, f5, Nf4. 0-1 (32) cik13295 (2405) vs faro456 (2412), Lichess 11.2026, lichess.org/game/xpGN8chx MOST FREQUENT MISTAKES BY WHITE IN THIS CHAPTER: 1) 11.g4? in 14 games, after 6. f3 e5 7. Nb3 Be6 8. Bg5 Be7 9. Qd2 Nbd7 10. O-O-O b5. Mistake: Stockfish -0.28 to -1.69. Black scores 50 % after this move, 37 % after the other moves. } *'
+    },
+    {
+      title: '07 Structure: Central Majority for Black',
+      event: '07 Structure: Central Majority for Black',
+      eco: '?',
+      pgn: '{ [%csl Ye7,Yf6,Yd7,Yb7][%cal Re4e5,Rf4f5,Ge6e5] STRUCTURE: Central Majority for Black (center pawns White c2 e4 f4, Black d6 e6 f7). Occurs in 12.6 % of games reaching move 12 (11263 games), Black scores 48 %. Most commonly White castled queenside and Black castled none (41 %). IDEAS: Black has two center pawns against one and wants to open the center with ...e5 and ...d4. White has the queenside majority in return, keeps d4 and e5 under control with pieces, and plays c4 or b4. IN THE EXAMPLE POSITION: White: semi-open d-file. Black: semi-open c-file. On the board: yellow squares show typical positions of your minor pieces, arrows show the most common pawn levers in the next three moves, green yours, red the opponent\'s. } 13. e5 { Lever e5: in 18 % of games, Black scores 49 % afterwards. } ( 13. f5 { Lever f5: in 17 % of games, Black scores 47 % afterwards. } ) *'
+    },
+    {
+      title: '08 Structure: Central Majority for Black (White c2 e4 f3, Black d6 e5 f7)',
+      event: '08 Structure: Central Majority for Black (White c2 e4 f3, Black d6 e5 f7)',
+      eco: '?',
+      pgn: '{ [%csl Ye7,Yf6,Ye6,Yd7][%cal Gd6d5,Rf3f4] STRUCTURE: Central Majority for Black (center pawns White c2 e4 f3, Black d6 e5 f7). Occurs in 11.3 % of games reaching move 12 (10108 games), Black scores 48 %. Most commonly White castled queenside and Black castled kingside (36 %). IDEAS: Black has two center pawns against one and wants to open the center with ...e5 and ...d4. White has the queenside majority in return, keeps d4 and e5 under control with pieces, and plays c4 or b4. IN THE EXAMPLE POSITION: White: semi-open d-file; knight outpost on d5. Black: semi-open c-file; knight outpost on f4. On the board: yellow squares show typical positions of your minor pieces, arrows show the most common pawn levers in the next three moves, green yours, red the opponent\'s. } 13. f4 { Lever f4: in 6 % of games, Black scores 52 % afterwards. } *'
+    },
+    {
+      title: '09 Structure: Central Majority for Black (White c2 e4 f3, Black d6 e6 f7)',
+      event: '09 Structure: Central Majority for Black (White c2 e4 f3, Black d6 e6 f7)',
+      eco: '?',
+      pgn: '{ [%csl Ye7,Yf6,Yb7,Yd7][%cal Gd6d5] STRUCTURE: Central Majority for Black (center pawns White c2 e4 f3, Black d6 e6 f7). Occurs in 10.7 % of games reaching move 12 (9584 games), Black scores 49 %. Most commonly White castled queenside and Black castled none (36 %). IDEAS: Black has two center pawns against one and wants to open the center with ...e5 and ...d4. White has the queenside majority in return, keeps d4 and e5 under control with pieces, and plays c4 or b4. IN THE EXAMPLE POSITION: White: semi-open d-file. Black: semi-open c-file. On the board: yellow squares show typical positions of your minor pieces, arrows show the most common pawn levers in the next three moves, green yours, red the opponent\'s. } *'
+    },
+    {
+      title: '10 Structure: Central Majority for Black (White c2 e4 f2, Black d6 e5 f7)',
+      event: '10 Structure: Central Majority for Black (White c2 e4 f2, Black d6 e5 f7)',
+      eco: '?',
+      pgn: '{ [%csl Ye7,Yf6,Ye6,Yd7][%cal Rf2f4,Gd6d5] STRUCTURE: Central Majority for Black (center pawns White c2 e4 f2, Black d6 e5 f7). Occurs in 10.7 % of games reaching move 12 (9583 games), Black scores 49 %. Most commonly both sides castled kingside (45 %). IDEAS: Black has two center pawns against one and wants to open the center with ...e5 and ...d4. White has the queenside majority in return, keeps d4 and e5 under control with pieces, and plays c4 or b4. IN THE EXAMPLE POSITION: White: semi-open d-file; knight outpost on b6, d5. Black: semi-open c-file. On the board: yellow squares show typical positions of your minor pieces, arrows show the most common pawn levers in the next three moves, green yours, red the opponent\'s. } 13. f4 { Lever f4: in 11 % of games, Black scores 52 % afterwards. } *'
+    },
+    {
+      title: '11 Structure: Central Majority for Black (White c2 e4 f2, Black d6 e6 f7)',
+      event: '11 Structure: Central Majority for Black (White c2 e4 f2, Black d6 e6 f7)',
+      eco: '?',
+      pgn: '{ [%csl Ye7,Yf6,Yb7,Yd7][%cal Re4e5,Gd6d5] STRUCTURE: Central Majority for Black (center pawns White c2 e4 f2, Black d6 e6 f7). Occurs in 6.5 % of games reaching move 12 (5790 games), Black scores 52 %. Most commonly both sides castled kingside (44 %). IDEAS: Black has two center pawns against one and wants to open the center with ...e5 and ...d4. White has the queenside majority in return, keeps d4 and e5 under control with pieces, and plays c4 or b4. IN THE EXAMPLE POSITION: White: semi-open d-file. Black: semi-open c-file. On the board: yellow squares show typical positions of your minor pieces, arrows show the most common pawn levers in the next three moves, green yours, red the opponent\'s. } 13. e5 { Lever e5: in 9 % of games, Black scores 52 % afterwards. } *'
+    },
+    {
+      title: '12 Summary',
+      event: '12 Summary',
+      eco: '?',
+      pgn: '1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 $14 { [%cal Be7e6,Bh7h6,Bb8c6,Be8g8,Bb7b5] Typical practical setup (21725 games): e6, h6, Nc6, O-O, b5. } ( 6. Be3 $11 { [%cal Be7e6,Bb7b5,Bd8c7,Bb8d7,Be8g8] Typical practical setup (16553 games): e6, b5, Qc7, Nbd7, O-O. } ) ( 6. Be2 $14 { [%cal Be7e6,Bb7b5,Bd8c7,Be8g8,Bb8d7] Typical practical setup (11624 games): e6, b5, Qc7, O-O, Nbd7. } ) ( 6. Bc4 $11 { [%cal Be7e6,Bb7b5,Bd8c7,Bb8d7,Be8g8] Typical practical setup (11517 games): e6, b5, Qc7, Nbd7, O-O. } ) ( 6. f3 $11 { [%cal Be7e5,Bc8e6,Bb7b5,Bb8d7,Be8g8] Typical practical setup (8333 games): e5, Be6, b5, Nbd7, O-O. } ) *'
+    }
+  ]; /* flat list of all nodes for ID lookup */
+let curChapterIdx = 0;
+
+/* ══════════════════════════════════
+   PGN TOKENIZER
+   ══════════════════════════════════ */
+function tokenizePGN(pgn) {
+  const tokens = [];
+  let i = 0;
+  while (i < pgn.length) {
+    const ch = pgn[i];
+    // Skip whitespace
+    if (/\s/.test(ch)) { i++; continue; }
+    // Variation start/end
+    if (ch === '(') { tokens.push({type:'VAR_START'}); i++; continue; }
+    if (ch === ')') { tokens.push({type:'VAR_END'}); i++; continue; }
+    // Comment
+    if (ch === '{') {
+      let j = pgn.indexOf('}', i + 1);
+      if (j === -1) j = pgn.length;
+      tokens.push({type:'COMMENT', text: pgn.substring(i + 1, j).trim()});
+      i = j + 1;
+      continue;
+    }
+    // NAG
+    if (ch === '$') {
+      let j = i + 1;
+      while (j < pgn.length && /\d/.test(pgn[j])) j++;
+      tokens.push({type:'NAG', value: parseInt(pgn.substring(i + 1, j))});
+      i = j;
+      continue;
+    }
+    // Move number like "1." or "1..."
+    if (/\d/.test(ch)) {
+      let j = i;
+      while (j < pgn.length && /\d/.test(pgn[j])) j++;
+      if (pgn[j] === '.') {
+        while (j < pgn.length && pgn[j] === '.') j++;
+        // skip whitespace after move number
+        while (j < pgn.length && pgn[j] === ' ') j++;
+        i = j;
+        continue;
+      }
+    }
+    // Result
+    if (pgn.substring(i).match(/^(1-0|0-1|1\/2-1\/2|\*)/)) {
+      const m = pgn.substring(i).match(/^(1-0|0-1|1\/2-1\/2|\*)/);
+      tokens.push({type:'RESULT', text: m[1]});
+      i += m[1].length;
+      continue;
+    }
+    // SAN move (starts with letter, O-O, or pawn capture like exd5)
+    if (/[a-hA-Z]/.test(ch) || (ch === 'O' && pgn.substring(i, i + 3) === 'O-O')) {
+      let j = i;
+      while (j < pgn.length && !/[\s(){$]/.test(pgn[j])) j++;
+      const san = pgn.substring(i, j);
+      // Filter out leftover tokens
+      if (san !== '*' && san.length > 0) {
+        tokens.push({type:'MOVE', san: san});
+      }
+      i = j;
+      continue;
+    }
+    // Skip unknown chars
+    i++;
+  }
+  return tokens;
+}
+
+/* ══════════════════════════════════
+   TREE BUILDER (uses chess.js)
+   ══════════════════════════════════ */
+function buildTree(tokens, startFen) {
+  let nodeId = 0;
+  allNodes = [];
+
+  function makeNode(fen, san, from, to, parent, isMainline) {
+    const node = {
+      id: nodeId++,
+      fen: fen,
+      san: san,
+      from: from,
+      to: to,
+      parent: parent,
+      isMainline: isMainline,
+      children: [],     // mainline continuation
+      variations: [],   // alternative branches (arrays of nodes)
+      comment: null,
+      nag: null,
+      arrows: [],       // [%cal] parsed arrows
+      gameRef: null,     // example game reference
+      depth: parent ? parent.depth + (isMainline ? 0 : 1) : 0,
+      plyNumber: parent ? (san ? parent.plyNumber + 1 : parent.plyNumber) : 0
+    };
+    allNodes.push(node);
+    return node;
+  }
+
+  // Root node = starting position (or custom FEN for structure chapters)
+  const chess = startFen ? new Chess(startFen) : new Chess();
+  const root = makeNode(chess.fen(), null, null, null, null, true);
+  if (startFen) {
+    // Derive ply from FEN: fullmove number and side to move
+    const fenParts = startFen.split(' ');
+    const fullmove = parseInt(fenParts[5]) || 1;
+    const isWhite = fenParts[1] === 'w';
+    root.plyNumber = (fullmove - 1) * 2 + (isWhite ? 0 : 1);
+  } else {
+    root.plyNumber = 0;
+  }
+
+  // Recursive descent parser
+  function parseLine(tokens, startIdx, parentNode, chessState, isMainline) {
+    let currentNode = parentNode;
+    let idx = startIdx;
+
+    while (idx < tokens.length) {
+      const tok = tokens[idx];
+
+      if (tok.type === 'MOVE') {
+        const m = chessState.move(tok.san);
+        if (m) {
+          const node = makeNode(chessState.fen(), m.san, m.from, m.to, currentNode, isMainline);
+          node.plyNumber = currentNode.plyNumber + 1;
+          node.depth = isMainline ? currentNode.depth : currentNode.depth;
+          if (isMainline) {
+            currentNode.children.push(node);
+          } else {
+            currentNode.children.push(node);
+          }
+          currentNode = node;
+          isMainline = true; // After first move in a variation, rest is mainline of that var
+        }
+        idx++;
+      }
+      else if (tok.type === 'COMMENT') {
+        // Parse arrows and game refs from comment
+        let text = tok.text;
+        // Extract [%cal ...] arrows
+        const calMatch = text.match(/\[%cal\s+([^\]]+)\]/);
+        if (calMatch) {
+          currentNode.arrows = calMatch[1].split(',').map(s => s.trim());
+          text = text.replace(/\[%cal\s+[^\]]+\]/, '').trim();
+        }
+        // Extract game reference (player vs player, lichess link)
+        const gameMatch = text.match(/((?:\d\/\d-\d\/\d|\d-\d|\*)\s*\(\d+\)\s+\S+.*?lichess\.org\/game\/\w+)/);
+        if (gameMatch) {
+          currentNode.gameRef = gameMatch[1];
+        }
+        // Clean up the text
+        if (text.length > 0) {
+          currentNode.comment = text;
+        }
+        idx++;
+      }
+      else if (tok.type === 'NAG') {
+        currentNode.nag = tok.value;
+        idx++;
+      }
+      else if (tok.type === 'VAR_START') {
+        // Start a variation from the PARENT of currentNode
+        // Save chess state, go back to parent position
+        const savedFen = chessState.fen();
+        const varParent = currentNode.parent;
+        if (varParent) {
+          chessState.load(varParent.fen);
+          // Create a variation container
+          const varNodes = [];
+          // Parse the variation line
+          const varRoot = makeNode(varParent.fen, null, null, null, varParent, false);
+          varRoot.plyNumber = varParent.plyNumber;
+          varRoot.depth = varParent.depth + 1;
+          varRoot._isVarRoot = true;
+
+          idx = parseLine(tokens, idx + 1, varRoot, chessState, false);
+          varParent.variations.push(varRoot);
+        } else {
+          idx++;
+        }
+        // Restore chess state
+        chessState.load(savedFen);
+      }
+      else if (tok.type === 'VAR_END') {
+        return idx + 1;
+      }
+      else if (tok.type === 'RESULT') {
+        idx++;
+      }
+      else {
+        idx++;
+      }
+    }
+    return idx;
+  }
+
+  parseLine(tokens, 0, root, chess, true);
+  return root;
+}
+
+/* ══════════════════════════════════
+   TREE RENDERER (HTML)
+   ══════════════════════════════════ */
+const NAG_INFO = {
+  '$1': {sym:'!', text:'Good move', cls:'eq'},
+  '$2': {sym:'?', text:'Mistake', cls:'wdec'},
+  '$3': {sym:'!!', text:'Brilliant move', cls:'eq'},
+  '$4': {sym:'??', text:'Blunder', cls:'wdec'},
+  '$5': {sym:'!?', text:'Interesting move', cls:'eq'},
+  '$6': {sym:'?!', text:'Dubious move', cls:'wsl'},
+  '$7': {sym:'□', text:'Forced move', cls:'eq'},
+  '$10': {sym:'=', text:'Equal position', cls:'eq'},
+  '$11': {sym:'=', text:'Equal position', cls:'eq'},
+  '$13': {sym:'∞', text:'Unclear position', cls:'eq'},
+  '$14': {sym:'⩲', text:'White is slightly better', cls:'wsl'},
+  '$15': {sym:'⩱', text:'Black is slightly better', cls:'bsl'},
+  '$16': {sym:'±', text:'White is better', cls:'wmod'},
+  '$17': {sym:'∓', text:'Black is better', cls:'bmod'},
+  '$18': {sym:'+-', text:'White is winning', cls:'wdec'},
+  '$19': {sym:'-+', text:'Black is winning', cls:'bdec'},
+  '$22': {sym:'⨀', text:'Zugzwang', cls:'eq'},
+  '$32': {sym:'⟳', text:'Development advantage', cls:'wsl'},
+  '$36': {sym:'→', text:'Initiative', cls:'wsl'},
+  '$40': {sym:'↑', text:'Attack', cls:'wmod'},
+  '$44': {sym:'=∞', text:'Compensation', cls:'eq'},
+  '$132': {sym:'⇆', text:'Counterplay', cls:'bsl'},
+  '$138': {sym:'⨁', text:'Time pressure', cls:'eq'}
+};
+
+function renderTree(node, depth) {
+  if (!node) return '';
+  let html = '';
+
+  // Render root comment (structure chapters have their main text here)
+  if (node.comment && depth === 0 && !node.san) {
+    let cmt = node.comment;
+    // Remove arrow/circle annotations
+    cmt = cmt.replace(/\[%cal\s+[^\]]+\]/g, '').replace(/\[%csl\s+[^\]]+\]/g, '').trim();
+    if (cmt.length > 0) {
+      html += '<div class="root-comment">' + escHTML(cmt) + '</div>';
+    }
+  }
+
+  // Render children (the mainline continuation)
+  for (let i = 0; i < node.children.length; i++) {
+    const child = node.children[i];
+    html += renderNode(child, depth, i === 0);
+  }
+  return html;
+}
+
+function renderNode(node, depth, isFirst) {
+  if (!node) return '';
+  let html = '';
+
+  if (node._isVarRoot) {
+    // This is a variation root - render its children
+    return renderTree(node, depth + 1);
+  }
+
+  // Move number
+  const ply = node.plyNumber;
+  if (ply > 0 && node.san) {
+    const moveNum = Math.ceil(ply / 2);
+    const isWhite = ply % 2 === 1;
+    if (isWhite) {
+      html += '<span class="mn">' + moveNum + '.</span>';
+    } else if (isFirst || depth > 0) {
+      html += '<span class="mn">' + moveNum + '…</span>';
+    }
+
+    // The move itself
+    const cls = depth === 0 ? 'mainline' : 'variation';
+    html += '<a class="mv ' + cls + '" data-id="' + node.id + '" onclick="goToNode(' + node.id + ')">' + node.san + '</a>';
+
+    // NAG badge
+    if (node.nag && NAG_INFO['$' + node.nag]) {
+      const info = NAG_INFO['$' + node.nag];
+      html += '<span class="eval-badge ' + info.cls + '" title="' + info.text + '">' + info.sym + '</span>';
+    }
+
+    // Comment (cleaned)
+    if (node.comment) {
+      let cmt = node.comment;
+      // Remove arrow annotations already parsed
+      cmt = cmt.replace(/\[%cal\s+[^\]]+\]/g, '').replace(/\[%csl\s+[^\]]+\]/g, '').trim();
+      // Extract and format practical setup info
+      const setupMatch = cmt.match(/Typical practical setup \((\d+) games?\):\s*([^.]+)\./);
+      if (setupMatch) {
+        const gameCount = setupMatch[1];
+        const moves = setupMatch[2];
+        // Extract the game reference
+        const refMatch = cmt.match(/(\d\/\d-\d\/\d|\d-\d|\*)\s*\((\d+)\)\s+(\S+)\s+(?:vs|versus)\s+(\S+),\s*(Lichess\s+\S+),\s*(lichess\.org\/game\/(\w+))/);
+        html += ' <span class="setup-info">';
+        const planArr = moves.split(',').map(function(m){return m.trim()}).filter(function(m){return m});
+        var planJson = JSON.stringify(planArr);
+        html += '<span class="plan-moves">';
+        planArr.forEach(function(pm, pi) {
+          if (pi > 0) html += ', ';
+          html += '<a class="plan-mv" onclick="playPlanMove(' + node.id + ',' + pi + ',' + planJson.replace(/"/g,'&quot;') + ')">' + pm + '</a>';
+        });
+        html += '</span>';
+        if (refMatch) {
+          html += ' <a class="game-ref" href="https://' + refMatch[6] + '" target="_blank" title="' + refMatch[3] + ' vs ' + refMatch[4] + '">' + refMatch[1] + ' (' + refMatch[2] + ')</a>';
+        }
+        html += '</span>';
+      } else {
+        // Show non-setup comments (transposition notes, mistakes, etc.)
+        // Remove game reference cruft
+        cmt = cmt.replace(/\d\/\d-\d\/\d\s*\(\d+\).*?lichess\.org\/game\/\w+/g, '').trim();
+        cmt = cmt.replace(/\d-\d\s*\(\d+\).*?lichess\.org\/game\/\w+/g, '').trim();
+        cmt = cmt.replace(/\*\s*\(\d+\).*?lichess\.org\/game\/\w+/g, '').trim();
+        if (cmt.length > 0) {
+          html += ' <span class="cmt">' + escHTML(cmt) + '</span>';
+        }
+      }
+    }
+
+    html += ' ';
+  }
+
+  // Branch chips — show alternative moves at this point
+  if (node.parent && node.parent.variations.length > 0 && node.parent.children[0] === node) {
+    // This is the mainline move; show chips for the variations
+    const chips = [];
+    for (const varRoot of node.parent.variations) {
+      if (varRoot.children.length > 0) {
+        const altMove = varRoot.children[0];
+        if (altMove.san) {
+          chips.push(altMove);
+        }
+      }
+    }
+    if (chips.length > 0) {
+      html += '<span class="branch-chips">';
+      for (const chip of chips) {
+        html += '<span class="branch-chip" data-id="' + chip.id + '" onclick="goToNode(' + chip.id + ')" title="Alternative: ' + chip.san + '">' + chip.san + '</span>';
+      }
+      html += '</span> ';
+    }
+  }
+
+  // Render variations as indented blocks
+  if (node.parent) {
+    for (const varRoot of node.parent.variations) {
+      // Only render after the mainline move that the variation branches from
+      if (node.parent.children[0] === node) {
+        const d = Math.min(depth + 1, 7);
+        const varId = 'var-' + varRoot.id;
+        html += '<div class="var-block depth-' + d + '" id="' + varId + '">';
+        html += '<span class="var-toggle" onclick="toggleVar(\'' + varId + '\', this)" title="Collapse/expand">−</span>';
+        html += renderTree(varRoot, depth + 1);
+        html += '</div>';
+      }
+    }
+    // Clear the variations after rendering to avoid double-rendering
+    // (since we render them after the mainline move)
+    if (node.parent.children[0] === node) {
+      // Mark as rendered
+      node.parent._varsRendered = true;
+    }
+  }
+
+  // Continue mainline
+  html += renderTree(node, depth);
+
+  return html;
+}
+
+function escHTML(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ══════════════════════════════════
+   BOARD RENDERING
+   ══════════════════════════════════ */
+function fenToBoard(fen) {
+  const rows = fen.split(' ')[0].split('/');
+  const board = [];
+  for (const row of rows) {
+    const r = [];
+    for (const ch of row) {
+      if (ch >= '1' && ch <= '8') for (let j = 0; j < +ch; j++) r.push(null);
+      else r.push(ch);
+    }
+    board.push(r);
+  }
+  return board;
+}
+
+const PIECE_MAP = {p:'bP',r:'bR',n:'bN',b:'bB',q:'bQ',k:'bK',P:'wP',R:'wR',N:'wN',B:'wB',Q:'wQ',K:'wK'};
+
+function boardHTML(fen, lastFrom, lastTo) {
+  const board = fenToBoard(fen);
+  let html = '';
+  const ranks = flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+  const files = flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+  for (const r of ranks) {
+    for (const f of files) {
+      const isLight = (r + f) % 2 === 0;
+      const sq = 'abcdefgh'[f] + (8 - r);
+      let cls = 'sq ' + (isLight ? 'l' : 'd');
+      let circHTML = '';
+      if (lastFrom === sq) { cls += ' lm lm-from'; circHTML = '<div class="circ"></div>'; }
+      else if (lastTo === sq) { cls += ' lm lm-to'; circHTML = '<div class="circ"></div>'; }
+      const piece = board[r][f];
+      const pcHTML = piece ? '<div class="pc ' + PIECE_MAP[piece] + '"></div>' : '';
+      html += '<div class="' + cls + '">' + pcHTML + circHTML + '</div>';
+    }
+  }
+  return html;
+}
+
+function updateCoords() {
+  const rkEl = document.getElementById('rk');
+  const flEl = document.getElementById('fl');
+  const ranks = flipped ? ['1','2','3','4','5','6','7','8'] : ['8','7','6','5','4','3','2','1'];
+  const files = flipped ? 'hgfedcba' : 'abcdefgh';
+  rkEl.innerHTML = ranks.map(r => '<span>' + r + '</span>').join('');
+  flEl.innerHTML = files.split('').map(f => '<span>' + f + '</span>').join('');
+}
+
+/* ══════════════════════════════════
+   ARROW OVERLAY (SVG)
+   ══════════════════════════════════ */
+function arrowSVG(arrows) {
+  if (!arrows || arrows.length === 0) return '';
+  const COLORS = {G:'rgba(21,120,27,.65)', R:'rgba(200,30,30,.65)', B:'rgba(30,80,200,.65)', Y:'rgba(200,170,30,.65)'};
+
+  function sqToCoords(sq) {
+    const f = sq.charCodeAt(0) - 97; // a=0
+    const r = 8 - parseInt(sq[1]);   // 8->0, 1->7
+    const ff = flipped ? 7 - f : f;
+    const rr = flipped ? 7 - r : r;
+    return {x: (ff + 0.5) / 8 * 100, y: (rr + 0.5) / 8 * 100};
+  }
+
+  let svg = '<div class="arrow-overlay"><svg viewBox="0 0 100 100" preserveAspectRatio="none">';
+  svg += '<defs><marker id="ah" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4 Z" fill="context-stroke"/></marker></defs>';
+
+  for (const arr of arrows) {
+    if (arr.length < 5) continue;
+    const color = COLORS[arr[0]] || COLORS.G;
+    const from = arr.substring(1, 3);
+    const to = arr.substring(3, 5);
+    const a = sqToCoords(from);
+    const b = sqToCoords(to);
+
+    if (from === to) {
+      // Circle highlight
+      svg += '<circle cx="' + a.x + '" cy="' + a.y + '" r="5" fill="none" stroke="' + color + '" stroke-width="0.8"/>';
+    } else {
+      svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + color + '" stroke-width="1.2" marker-end="url(#ah)" opacity="0.8"/>';
+    }
+  }
+  svg += '</svg></div>';
+  return svg;
+}
+
+/* ══════════════════════════════════
+   NAVIGATION
+   ══════════════════════════════════ */
+function playPlanMove(nodeId, idx, planArr) {
+  var node = allNodes[nodeId];
+  if (!node) return;
+  var bdEl = document.getElementById('bd');
+  var whoEl = document.getElementById('who');
+  var statusEl = document.getElementById('status');
+  // Plan moves are always Black's target placements
+  var fen = node.fen;
+  var parts = fen.split(' ');
+  if (parts[1] === 'w') { parts[1] = 'b'; fen = parts.join(' '); }
+  // Try the clicked move individually from the base position
+  var chess = new Chess(fen);
+  var m = chess.move(planArr[idx]);
+  if (m) {
+    bdEl.innerHTML = boardHTML(chess.fen(), m.from, m.to);
+    whoEl.innerHTML = '<b>Black</b> plan: ' + planArr[idx];
+    statusEl.textContent = 'Setup move ' + (idx+1) + ' of ' + planArr.length;
+  } else {
+    // Move not legal from current position (e.g. blocked by opponent piece)
+    // Show the base board with an explanation
+    bdEl.innerHTML = boardHTML(node.fen, node.from, node.to);
+    whoEl.innerHTML = '<b>Black</b> plan: ' + planArr[idx] + ' <span style="color:var(--muted);font-size:0.85em">(needs prior moves)</span>';
+    statusEl.textContent = 'Target setup: ' + planArr.join(', ');
+  }
+}
+
+function goToNode(id) {
+  const node = allNodes[id];
+  if (!node) return;
+  curNode = node;
+
+  // Update board
+  const bdEl = document.getElementById('bd');
+  bdEl.innerHTML = boardHTML(node.fen, node.from, node.to) + arrowSVG(node.arrows);
+
+  // Update who label
+  const whoEl = document.getElementById('who');
+  if (!node.san) {
+    whoEl.innerHTML = '<b>Starting Position</b>';
+  } else {
+    const side = node.plyNumber % 2 === 1 ? 'White' : 'Black';
+    const moveNum = Math.ceil(node.plyNumber / 2);
+    const dots = node.plyNumber % 2 === 1 ? '.' : '…';
+    whoEl.innerHTML = '<b>' + side + '</b> played ' + moveNum + dots + node.san;
+  }
+
+  // Update status
+  const statusEl = document.getElementById('status');
+  if (node.children.length === 0 && node.nag && NAG_INFO['$' + node.nag]) {
+    const info = NAG_INFO['$' + node.nag];
+    statusEl.innerHTML = 'End of line <span class="eval-badge ' + info.cls + '">' + info.sym + ' ' + info.text + '</span>';
+  } else if (node.children.length === 0) {
+    statusEl.textContent = 'End of line';
+  } else {
+    statusEl.textContent = '';
+  }
+
+  // Highlight current move
+  document.querySelectorAll('.var-tree .mv').forEach(a => {
+    a.classList.toggle('cur', +a.dataset.id === id);
+  });
+
+  // Update branch chips
+  document.querySelectorAll('.branch-chip').forEach(c => {
+    c.classList.toggle('active', +c.dataset.id === id);
+  });
+
+  // Scroll the current move into view
+  const curMv = document.querySelector('.mv.cur');
+  if (curMv) curMv.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+
+  // Ensure parent variation blocks are expanded
+  let el = curMv;
+  while (el) {
+    if (el.classList && el.classList.contains('var-block') && el.style.display === 'none') {
+      el.style.display = '';
+      const toggle = el.querySelector('.var-toggle');
+      if (toggle) toggle.textContent = '−';
+    }
+    el = el.parentElement;
+  }
+}
+
+function getNext(node) {
+  if (!node) return null;
+  if (node.children.length > 0) return node.children[0];
+  return null;
+}
+
+function getPrev(node) {
+  if (!node || !node.parent) return null;
+  return node.parent;
+}
+
+function getLineEnd(node) {
+  let n = node;
+  while (n && n.children.length > 0) n = n.children[0];
+  return n;
+}
+
+/* ── Collapse/expand variations ── */
+function toggleVar(varId, btn) {
+  const el = document.getElementById(varId);
+  if (!el) return;
+  if (el.style.display === 'none') {
+    el.style.display = '';
+    btn.textContent = '−';
+  } else {
+    el.style.display = 'none';
+    btn.textContent = '+';
+  }
+}
+
+function collapseAll() {
+  document.querySelectorAll('.var-block').forEach(el => {
+    el.style.display = 'none';
+    const toggle = el.querySelector('.var-toggle');
+    if (toggle) toggle.textContent = '+';
+  });
+}
+
+function expandAll() {
+  document.querySelectorAll('.var-block').forEach(el => {
+    el.style.display = '';
+    const toggle = el.querySelector('.var-toggle');
+    if (toggle) toggle.textContent = '−';
+  });
+}
+
+/* Old single-chapter data removed — using full 18-chapter CHAPTERS array above */
+
+/* ══════════════════════════════════
+   LOAD & RENDER
+   ══════════════════════════════════ */
+function loadChapter(idx) {
+  curChapterIdx = idx;
+  const ch = CHAPTERS[idx];
+
+  // Parse
+  const tokens = tokenizePGN(ch.pgn);
+  rootNode = buildTree(tokens, ch.fen || null);
+
+  // Render
+  const el = document.getElementById('content');
+  let html = '';
+  html += '<div class="kicker">' + ch.eco + ' &middot; ' + ch.event + '</div>';
+  html += '<h1>' + ch.title + '</h1>';
+  html += '<p class="gamehead">Black Repertoire &middot; Full Variations</p>';
+  html += '<div class="var-tree">';
+  html += renderTree(rootNode, 0);
+  html += '</div>';
+  el.innerHTML = html;
+
+  // Navigate to start
+  flipped = true;
+  updateCoords();
+  goToNode(0);
+
+  // Highlight sidebar
+  document.querySelectorAll('nav.toc a').forEach(a => {
+    a.classList.toggle('on', +a.dataset.g === idx);
+  });
+}
+
+/* ── Controls ── */
+document.getElementById('bStart').onclick = function() { goToNode(0); };
+document.getElementById('bPrev').onclick = function() { if (curNode) { const p = getPrev(curNode); if (p) goToNode(p.id); }};
+document.getElementById('bNext').onclick = function() { if (curNode) { const n = getNext(curNode); if (n) goToNode(n.id); }};
+document.getElementById('bEnd').onclick = function() { if (curNode) { const e = getLineEnd(curNode); if (e) goToNode(e.id); }};
+document.getElementById('bFlip').onclick = function() { flipped = !flipped; updateCoords(); if (curNode) goToNode(curNode.id); };
+
+document.getElementById('collapseAll').onclick = collapseAll;
+document.getElementById('expandAll').onclick = expandAll;
+
+/* keyboard */
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); if (curNode) { const p = getPrev(curNode); if (p) goToNode(p.id); }}
+  else if (e.key === 'ArrowRight') { e.preventDefault(); if (curNode) { const n = getNext(curNode); if (n) goToNode(n.id); }}
+  else if (e.key === 'Home') { e.preventDefault(); goToNode(0); }
+  else if (e.key === 'End') { e.preventDefault(); if (curNode) { const e2 = getLineEnd(curNode); if (e2) goToNode(e2.id); }}
+  else if (e.key === 'f' || e.key === 'F') { flipped = !flipped; updateCoords(); if (curNode) goToNode(curNode.id); }
+});
+
+/* dark mode */
+document.getElementById('dark').onclick = function() {
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+  this.textContent = isDark ? 'Dark' : 'Light';
+};
+
+/* text size */
+var fs = 17;
+document.getElementById('fplus').onclick = function() { fs = Math.min(32, fs + 2); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+document.getElementById('fminus').onclick = function() { fs = Math.max(14, fs - 2); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+
+/* board toggle */
+document.getElementById('bTog').onclick = function() {
+  document.body.classList.toggle('hideb');
+  this.textContent = document.body.classList.contains('hideb') ? 'Show board' : 'Hide board';
+};
+
+/* download */
+document.getElementById('dlHtml').onclick = function() {
+  var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type: 'text/html'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Najdorf_Variations.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+/* ── Boot ── */
+loadChapter(0);
+</script>
+</body>
+</html>
